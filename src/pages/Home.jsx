@@ -157,6 +157,7 @@ const LOGO_STRIP_BRANDS = [
   { brand: 'Bertolotto', logo: '/logo_bertolottoPorte.webp', to: '/porte/porte-interne' },
   { brand: 'Parma Porte', logo: '/logo_parmaporte.png', to: '/porte/porte-interne', logoClass: 'h-4 max-w-[125px] sm:h-5' },
   { brand: 'Somfy', logo: '/logo_somfy_2.svg', to: '/complementari/tapparelle' },
+  { brand: 'Saint-Gobain', logo: '/logo_saint_gobain.svg', to: '/infissi/alluminio', logoClass: 'h-9 max-w-[125px] sm:h-10' },
 ];
 
 const REAL_PROJECTS = [
@@ -445,6 +446,57 @@ export default function Home() {
         </div>
       </section>
 
+      {/* VIDEO SHOWCASE 1: EMME.GI IN 15 SECONDI */}
+      <section className="border-t border-neutral-200 bg-white py-16 sm:py-20">
+        <div className="container">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+                La Nostra Azienda · Dal 1990
+              </p>
+              <h2 className="mt-2 font-heading text-3xl text-neutral-900 sm:text-4xl">
+                Emme.Gi in 15 secondi
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
+                Dallo showroom di Buccinasco alle oltre 22.000 installazioni reali: scopri come
+                lavoriamo ogni giorno con posa interna qualificata e zero subappalti.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to="/chi-siamo"
+                  className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand"
+                >
+                  Scopri Chi Siamo
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/preventivo"
+                  className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-800 transition hover:border-brand hover:text-brand"
+                >
+                  Preventivo Online
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#f6f5f2] shadow-lg">
+                <video
+                  src="/videos/emmegi-home.mp4"
+                  poster="/hero-bg-light.jpg"
+                  controls
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="aspect-video w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* COLLECTIONS SHOWCASE */}
       <section id="collezioni" className="border-t border-neutral-200 bg-[#f6f5f2] py-20 sm:py-24">
         <div className="container">
@@ -492,6 +544,45 @@ export default function Home() {
                 </div>
               </Link>
             ))}
+          </div>
+
+          {/* VIDEO SHOWCASE 2: TUTTE LE 12 SOLUZIONI SU MISURA */}
+          <div className="mt-14 grid grid-cols-1 items-center gap-8 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#f6f5f2] shadow-md">
+                <video
+                  src="/videos/emmegi-prodotti.mp4"
+                  poster="/alluminio-preview.webp"
+                  controls
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="aspect-video w-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+                Gamma Completa · 12 Linee
+              </p>
+              <h3 className="mt-2 font-heading text-2xl text-neutral-900 sm:text-3xl">
+                Tutti i nostri prodotti in 20 secondi
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+                Finestre in alluminio e PVC, porte blindate e interne, persiane, inferriate,
+                zanzariere, pergole bioclimatiche, tende da sole e tapparelle motorizzate Somfy.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to="/preventivo"
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover"
+                >
+                  Richiedi Preventivo
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
