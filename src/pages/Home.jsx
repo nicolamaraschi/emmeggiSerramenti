@@ -455,7 +455,7 @@ export default function Home() {
                 La Nostra Azienda · Dal 1990
               </p>
               <h2 className="mt-2 font-heading text-3xl text-neutral-900 sm:text-4xl">
-                Emme.Gi in 15 secondi
+                Oltre 35 anni di serramenti su misura
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
                 Dallo showroom di Buccinasco alle oltre 22.000 installazioni reali: scopri come
@@ -567,7 +567,7 @@ export default function Home() {
                 Gamma Completa · 12 Linee
               </p>
               <h3 className="mt-2 font-heading text-2xl text-neutral-900 sm:text-3xl">
-                Tutti i nostri prodotti in 20 secondi
+                Tutte le nostre soluzioni per la casa
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-neutral-600">
                 Finestre in alluminio e PVC, porte blindate e interne, persiane, inferriate,
