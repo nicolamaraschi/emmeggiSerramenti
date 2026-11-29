@@ -36,6 +36,21 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
 const inputBase =
   'w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand';
 
+const inputError =
+  'w-full rounded-lg border border-red-400 bg-red-50/40 px-3.5 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500';
+
+const focusFirstInvalid = () => {
+  requestAnimationFrame(() => {
+    const target = document.querySelector('[data-invalid="true"]');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (typeof target.focus === 'function') {
+        target.focus({ preventScroll: true });
+      }
+    }
+  });
+};
+
 const labelBase = 'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-600';
 
 const EMPTY_ROW = { quantity: '1', typology: '', detail: '1 Anta', width: '', height: '' };
@@ -60,6 +75,7 @@ export default function PreventivoPage() {
 
   const [step, setStep] = useState(1);
   const [error, setError] = useState('');
+  const [showErrors, setShowErrors] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -125,26 +141,35 @@ export default function PreventivoPage() {
   const goToStep = (targetStep) => {
     setError('');
     if (targetStep < step) {
+      setShowErrors(false);
       setStep(targetStep);
       return;
     }
     if (step === 1) {
       if (!productSlug) {
+        setShowErrors(true);
         setError('Seleziona un prodotto per continuare.');
+        focusFirstInvalid();
         return;
       }
       if (!color) {
+        setShowErrors(true);
         setError('Seleziona un colore o una finitura per continuare.');
+        focusFirstInvalid();
         return;
       }
     }
     if (step === 2 && targetStep > 2) {
+      const hasInvalidRow = rows.some((r) => !(Number(r.quantity) > 0) || !r.typology);
       const validRows = rows.filter((r) => Number(r.quantity) > 0 && r.typology);
-      if (validRows.length === 0) {
-        setError('Inserisci almeno una riga con quantità e tipologia.');
+      if (validRows.length === 0 || hasInvalidRow) {
+        setShowErrors(true);
+        setError('Controlla i campi evidenziati in rosso: ogni riga deve avere quantità maggiore di 0 e tipologia.');
+        focusFirstInvalid();
         return;
       }
     }
+    setShowErrors(false);
     setStep(targetStep);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -160,11 +185,15 @@ export default function PreventivoPage() {
       !customer.address.trim() ||
       !customer.city.trim()
     ) {
-      setError('Compila tutti i campi obbligatori contrassegnati con *.');
+      setShowErrors(true);
+      setError('Compila tutti i campi obbligatori evidenziati in rosso.');
+      focusFirstInvalid();
       return;
     }
     if (!customer.privacyAccepted) {
+      setShowErrors(true);
       setError('Accetta l’informativa sulla privacy per inviare la richiesta.');
+      focusFirstInvalid();
       return;
     }
 
@@ -234,6 +263,7 @@ export default function PreventivoPage() {
     setSubmitted(false);
     setStep(1);
     setError('');
+    setShowErrors(false);
     setProductSlug('');
     setActiveCategoryFilter('Tutti');
     setColor('');
@@ -353,20 +383,11 @@ export default function PreventivoPage() {
               className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8"
               noValidate
             >
-              {error && (
-                <div
-                  role="alert"
-                  className="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700"
-                >
-                  {error}
-                </div>
-              )}
-
               {/* STEP 1: PRODOTTI */}
               {step === 1 && (
                 <div className="space-y-8">
                   {/* Visual Product Picker */}
-                  <div>
+                  <div data-invalid={showErrors && !productSlug ? 'true' : undefined}>
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                       <label className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
                         1. Scegli il prodotto *
@@ -457,7 +478,10 @@ export default function PreventivoPage() {
                   </div>
 
                   {/* Color / Finish Swatches */}
-                  <div className="border-t border-neutral-200 pt-6">
+                  <div
+                    className="border-t border-neutral-200 pt-6"
+                    data-invalid={showErrors && !color ? 'true' : undefined}
+                  >
                     <label className="mb-3 block text-xs font-semibold uppercase tracking-wider text-neutral-600">
                       2. Scegli Colore / Finitura *
                     </label>
@@ -492,6 +516,15 @@ export default function PreventivoPage() {
                   </div>
 
                   {/* Live Selection Bar + Next CTA */}
+                  {error && (
+                    <div
+                      role="alert"
+                      className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+                    >
+                      {error}
+                    </div>
+                  )}
+
                   <div className="flex flex-col items-stretch justify-between gap-4 rounded-xl border border-neutral-200 bg-[#f6f5f2] p-4 sm:flex-row sm:items-center">
                     {selectedProduct ? (
                       <div className="flex items-center gap-3.5">
@@ -592,10 +625,19 @@ export default function PreventivoPage() {
                               min="1"
                               max="999"
                               value={row.quantity}
-                              onChange={(e) => updateRow(idx, 'quantity', e.target.value)}
+                              data-invalid={showErrors && !(Number(row.quantity) > 0) ? 'true' : undefined}
+                              onChange={(e) => {
+                                updateRow(idx, 'quantity', e.target.value);
+                                setError('');
+                              }}
                               placeholder="1"
-                              className={inputBase}
+                              className={showErrors && !(Number(row.quantity) > 0) ? inputError : inputBase}
                             />
+                            {showErrors && !(Number(row.quantity) > 0) && (
+                              <p className="mt-1 text-xs font-medium text-red-600">
+                                Inserisci almeno 1
+                              </p>
+                            )}
                           </div>
 
                           <div className="sm:col-span-5">
@@ -604,11 +646,12 @@ export default function PreventivoPage() {
                             </label>
                             <select
                               value={row.typology}
+                              data-invalid={showErrors && !row.typology ? 'true' : undefined}
                               onChange={(e) => {
                                 updateRow(idx, 'typology', e.target.value);
                                 setError('');
                               }}
-                              className={inputBase}
+                              className={showErrors && !row.typology ? inputError : inputBase}
                             >
                               <option value="">Seleziona tipologia</option>
                               {step2Config.typologies.map((t) => (
@@ -617,6 +660,11 @@ export default function PreventivoPage() {
                                 </option>
                               ))}
                             </select>
+                            {showErrors && !row.typology && (
+                              <p className="mt-1 text-xs font-medium text-red-600">
+                                Seleziona una tipologia
+                              </p>
+                            )}
                           </div>
 
                           <div className="sm:col-span-5">
@@ -681,6 +729,15 @@ export default function PreventivoPage() {
                     </button>
                   )}
 
+                  {error && (
+                    <div
+                      role="alert"
+                      className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+                    >
+                      {error}
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-between pt-2">
                     <button
                       type="button"
@@ -741,10 +798,14 @@ export default function PreventivoPage() {
                       type="text"
                       required
                       value={customer.fullName}
+                      data-invalid={showErrors && !customer.fullName.trim() ? 'true' : undefined}
                       onChange={(e) => setCustomer({ ...customer, fullName: e.target.value })}
                       placeholder="Mario Rossi"
-                      className={inputBase}
+                      className={showErrors && !customer.fullName.trim() ? inputError : inputBase}
                     />
+                    {showErrors && !customer.fullName.trim() && (
+                      <p className="mt-1 text-xs font-medium text-red-600">Campo obbligatorio</p>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -757,10 +818,14 @@ export default function PreventivoPage() {
                         type="email"
                         required
                         value={customer.email}
+                        data-invalid={showErrors && !customer.email.trim() ? 'true' : undefined}
                         onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
                         placeholder="mario.rossi@email.it"
-                        className={inputBase}
+                        className={showErrors && !customer.email.trim() ? inputError : inputBase}
                       />
+                      {showErrors && !customer.email.trim() && (
+                        <p className="mt-1 text-xs font-medium text-red-600">Campo obbligatorio</p>
+                      )}
                     </div>
                     <div>
                       <label htmlFor="quote-phone" className={labelBase}>
@@ -771,10 +836,14 @@ export default function PreventivoPage() {
                         type="tel"
                         required
                         value={customer.phone}
+                        data-invalid={showErrors && !customer.phone.trim() ? 'true' : undefined}
                         onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
                         placeholder="333 1234567"
-                        className={inputBase}
+                        className={showErrors && !customer.phone.trim() ? inputError : inputBase}
                       />
+                      {showErrors && !customer.phone.trim() && (
+                        <p className="mt-1 text-xs font-medium text-red-600">Campo obbligatorio</p>
+                      )}
                     </div>
                   </div>
 
@@ -787,10 +856,14 @@ export default function PreventivoPage() {
                       type="text"
                       required
                       value={customer.address}
+                      data-invalid={showErrors && !customer.address.trim() ? 'true' : undefined}
                       onChange={(e) => setCustomer({ ...customer, address: e.target.value })}
                       placeholder="Via Roma, 10"
-                      className={inputBase}
+                      className={showErrors && !customer.address.trim() ? inputError : inputBase}
                     />
+                    {showErrors && !customer.address.trim() && (
+                      <p className="mt-1 text-xs font-medium text-red-600">Campo obbligatorio</p>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -803,10 +876,14 @@ export default function PreventivoPage() {
                         type="text"
                         required
                         value={customer.city}
+                        data-invalid={showErrors && !customer.city.trim() ? 'true' : undefined}
                         onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
                         placeholder="Buccinasco"
-                        className={inputBase}
+                        className={showErrors && !customer.city.trim() ? inputError : inputBase}
                       />
+                      {showErrors && !customer.city.trim() && (
+                        <p className="mt-1 text-xs font-medium text-red-600">Campo obbligatorio</p>
+                      )}
                     </div>
                     <div>
                       <label htmlFor="quote-province" className={labelBase}>
@@ -878,7 +955,14 @@ export default function PreventivoPage() {
                   </div>
 
                   {/* GDPR */}
-                  <label className="flex cursor-pointer items-start gap-3 pt-1 text-xs leading-relaxed text-neutral-600">
+                  <label
+                    data-invalid={showErrors && !customer.privacyAccepted ? 'true' : undefined}
+                    className={`flex cursor-pointer items-start gap-3 rounded-lg p-2 pt-1 text-xs leading-relaxed ${
+                      showErrors && !customer.privacyAccepted
+                        ? 'border border-red-300 bg-red-50/60 text-red-700'
+                        : 'text-neutral-600'
+                    }`}
+                  >
                     <input
                       type="checkbox"
                       checked={customer.privacyAccepted}
@@ -893,6 +977,15 @@ export default function PreventivoPage() {
                       (GDPR). *
                     </span>
                   </label>
+
+                  {error && (
+                    <div
+                      role="alert"
+                      className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+                    >
+                      {error}
+                    </div>
+                  )}
 
                   <div className="flex items-center justify-between pt-3">
                     <button
