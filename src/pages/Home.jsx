@@ -366,6 +366,12 @@ function ProjectCarouselCard({ project, onOpen }) {
         <p className="mt-1 font-heading text-lg leading-snug text-white">
           {project.title}
         </p>
+        {project.subLabel && (
+          <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-white/85">
+            {project.subLabel}
+            <ArrowUpRight className="h-3.5 w-3.5 text-brand" />
+          </p>
+        )}
       </div>
     </div>
   );
@@ -440,9 +446,20 @@ export default function Home() {
     };
   }, []);
 
+  const pvcSummaryCard = {
+    title: 'Infissi in PVC',
+    category: 'Infissi in PVC',
+    subLabel: '3 Sottocartelle · Infissi, Complanari, Alzanti',
+    openFilter: 'Infissi in PVC',
+    images: REAL_PROJECTS.filter((p) => p.category === 'Infissi in PVC').flatMap((p) => p.images),
+  };
+
   const visibleProjects =
     projectFilter === 'Tutti'
-      ? REAL_PROJECTS
+      ? [
+          pvcSummaryCard,
+          ...REAL_PROJECTS.filter((p) => p.category !== 'Infissi in PVC'),
+        ]
       : REAL_PROJECTS.filter((p) => p.category === projectFilter);
 
   const prevSlide = () =>
@@ -1000,7 +1017,13 @@ export default function Home() {
               <ProjectCarouselCard
                 key={project.title}
                 project={project}
-                onOpen={(proj, imageIndex) => setLightboxProject({ project: proj, imageIndex })}
+                onOpen={(proj, imageIndex) => {
+                  if (proj.openFilter) {
+                    setProjectFilter(proj.openFilter);
+                    return;
+                  }
+                  setLightboxProject({ project: proj, imageIndex });
+                }}
               />
             ))}
           </div>
