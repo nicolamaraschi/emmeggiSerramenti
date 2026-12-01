@@ -165,6 +165,13 @@ const REAL_PROJECTS = [
     title: 'Infissi in PVC',
     category: 'Infissi in PVC',
     images: [
+      '/lavori/categorie/scorrevoli-alzanti-pvc/scorrevoli-alzanti-pvc-01.webp',
+      '/lavori/categorie/scorrevoli-alzanti-pvc/scorrevoli-alzanti-pvc-02.webp',
+      '/lavori/categorie/scorrevoli-alzanti-pvc/scorrevoli-alzanti-pvc-03.webp',
+      '/lavori/categorie/scorrevoli-pvc-complanari/scorrevoli-pvc-complanari-01.webp',
+      '/lavori/categorie/scorrevoli-pvc-complanari/scorrevoli-pvc-complanari-02.webp',
+      '/lavori/categorie/scorrevoli-pvc-complanari/scorrevoli-pvc-complanari-03.webp',
+      '/lavori/categorie/scorrevoli-pvc-complanari/scorrevoli-pvc-complanari-04.webp',
       '/lavori/infissi-portafinestra-bianca.webp',
       '/lavori/infissi-finestra-soggiorno.webp',
     ],
@@ -173,8 +180,17 @@ const REAL_PROJECTS = [
     title: 'Infissi in Alluminio',
     category: 'Infissi in Alluminio',
     images: [
-      '/dopo1b.png',
-      '/dopo2b.png',
+      '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-01.webp',
+      '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-02.webp',
+      '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-03.webp',
+      '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-04.webp',
+      '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-05.webp',
+      '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-06.webp',
+      '/lavori/categorie/alluminio-vecchia-milano/alluminio-vecchia-milano-01.webp',
+      '/lavori/categorie/alluminio-vecchia-milano/alluminio-vecchia-milano-02.webp',
+      '/lavori/categorie/alluminio-vecchia-milano/alluminio-vecchia-milano-03.webp',
+      '/lavori/categorie/alluminio-vecchia-milano/alluminio-vecchia-milano-04.webp',
+      '/lavori/categorie/alluminio-vecchia-milano/alluminio-vecchia-milano-05.webp',
     ],
   },
   {
@@ -189,8 +205,54 @@ const REAL_PROJECTS = [
     title: 'Porte Blindate',
     category: 'Porte Blindate',
     images: [
+      '/lavori/categorie/porte-blindate/porte-blindate-01.webp',
+      '/lavori/categorie/porte-blindate/porte-blindate-02.webp',
+      '/lavori/categorie/porte-blindate/porte-blindate-03.webp',
+      '/lavori/categorie/porte-blindate/porte-blindate-04.webp',
+      '/lavori/categorie/porte-blindate/porte-blindate-05.webp',
+      '/lavori/categorie/porte-blindate/porte-blindate-06.webp',
       '/lavori/porta-blindata-legno.webp',
       '/lavori/porta-blindata-bianca.webp',
+    ],
+  },
+  {
+    title: 'Portoni Condominiali',
+    category: 'Portoni & Portoncini',
+    images: [
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-01.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-02.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-03.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-04.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-05.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-06.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-07.webp',
+    ],
+  },
+  {
+    title: 'Portoncini in PVC',
+    category: 'Portoni & Portoncini',
+    images: [
+      '/lavori/categorie/portoncini-pvc/portoncini-pvc-01.webp',
+      '/lavori/categorie/portoncini-pvc/portoncini-pvc-02.webp',
+    ],
+  },
+  {
+    title: 'Persiane in Alluminio',
+    category: 'Persiane & Inferriate',
+    images: [
+      '/lavori/categorie/persiane-alluminio/persiane-alluminio-01.webp',
+      '/lavori/categorie/persiane-alluminio/persiane-alluminio-02.webp',
+      '/lavori/categorie/persiane-alluminio/persiane-alluminio-03.webp',
+      '/lavori/categorie/persiane-alluminio/persiane-alluminio-04.webp',
+      '/lavori/persiane-inferriata-marrone.webp',
+    ],
+  },
+  {
+    title: 'Inferriate di Sicurezza',
+    category: 'Persiane & Inferriate',
+    images: [
+      '/lavori/inferriate-bianche-balcone.webp',
+      '/lavori/persiane-inferriata-marrone.webp',
     ],
   },
 ];
@@ -201,6 +263,8 @@ const PROJECT_FILTERS = [
   'Infissi in Alluminio',
   'Porte Interne',
   'Porte Blindate',
+  'Portoni & Portoncini',
+  'Persiane & Inferriate',
 ];
 
 function ProjectCarouselCard({ project, onOpen }) {
