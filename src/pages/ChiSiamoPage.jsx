@@ -345,8 +345,8 @@ export default function ChiSiamoPage() {
             <div className="md:col-span-5">
               <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
                 <img
-                  src="/chiara-morocutti.jpg"
-                  alt="Chiara Morocutti — Emme.Gi Serramenti"
+                  src="/gaia-morocutti.jpg"
+                  alt="Gaia Morocutti — Emme.Gi Serramenti"
                   className="aspect-[3/4] w-full object-cover object-top"
                 />
               </div>
@@ -357,13 +357,13 @@ export default function ChiSiamoPage() {
                 Seconda Generazione · Dal 2020
               </p>
               <h2 className="font-heading text-3xl text-neutral-900 sm:text-4xl">
-                Chiara Morocutti
+                Gaia Morocutti
               </h2>
               <p className="text-sm font-semibold uppercase tracking-[0.14em] text-neutral-500">
                 Amministrazione · Preventivi · Accoglienza Showroom
               </p>
               <p className="text-sm leading-relaxed text-neutral-600">
-                Dal 2020 in azienda al fianco del padre, Chiara Morocutti segue personalmente
+                Dal 2020 in azienda al fianco del padre, Gaia Morocutti segue personalmente
                 l’amministrazione, l’elaborazione dei preventivi e l’accoglienza nello showroom di
                 Buccinasco.
               </p>
