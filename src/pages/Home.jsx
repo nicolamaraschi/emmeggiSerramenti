@@ -601,7 +601,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* VIDEO SHOWCASE 1: EMME.GI IN 15 SECONDI */}
+      {/* VIDEO SHOWCASE: EMME.GI SIGNATURE */}
       <section className="border-t border-neutral-200 bg-white py-16 sm:py-20">
         <div className="container">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -634,10 +634,10 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#f6f5f2] shadow-lg">
+              <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#0f1012] shadow-lg">
                 <video
-                  src="/videos/emmegi-home.mp4"
-                  poster="/hero-bg-light.jpg"
+                  src="/videos/emmegi-signature.mp4"
+                  poster="/dopo1b.png"
                   controls
                   autoPlay
                   muted
@@ -699,45 +699,6 @@ export default function Home() {
                 </div>
               </Link>
             ))}
-          </div>
-
-          {/* VIDEO SHOWCASE 2: TUTTE LE 12 SOLUZIONI SU MISURA */}
-          <div className="mt-14 grid grid-cols-1 items-center gap-8 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
-              <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#f6f5f2] shadow-md">
-                <video
-                  src="/videos/emmegi-prodotti.mp4"
-                  poster="/alluminio-preview.webp"
-                  controls
-                  muted
-                  playsInline
-                  preload="metadata"
-                  className="aspect-video w-full object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand">
-                Gamma Completa · 12 Linee
-              </p>
-              <h3 className="mt-2 font-heading text-2xl text-neutral-900 sm:text-3xl">
-                Tutte le nostre soluzioni per la casa
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-                Finestre in alluminio e PVC, porte blindate e interne, persiane, inferriate,
-                zanzariere, pergole bioclimatiche, tende da sole e tapparelle motorizzate Somfy.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  to="/preventivo"
-                  className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover"
-                >
-                  Richiedi Preventivo
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
           </div>
         </div>
       </section>
