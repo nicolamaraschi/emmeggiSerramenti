@@ -162,7 +162,7 @@ const LOGO_STRIP_BRANDS = [
 
 const REAL_PROJECTS = [
   {
-    title: 'Infissi in PVC',
+    title: 'Serramenti in PVC',
     category: 'Infissi in PVC',
     images: [
       '/lavori/infissi-portafinestra-bianca.webp',
@@ -170,7 +170,7 @@ const REAL_PROJECTS = [
     ],
   },
   {
-    title: 'Scorrevoli Complanari in PVC',
+    title: 'Serramenti Scorrevoli Complanari',
     category: 'Infissi in PVC',
     images: [
       '/lavori/categorie/scorrevoli-pvc-complanari/scorrevoli-pvc-complanari-01.webp',
@@ -180,7 +180,7 @@ const REAL_PROJECTS = [
     ],
   },
   {
-    title: 'Scorrevoli Alzanti in PVC',
+    title: 'Serramento Scorrevole Alzante',
     category: 'Infissi in PVC',
     images: [
       '/lavori/categorie/scorrevoli-alzanti-pvc/scorrevoli-alzanti-pvc-01.webp',
@@ -189,7 +189,7 @@ const REAL_PROJECTS = [
     ],
   },
   {
-    title: 'Infissi in Alluminio',
+    title: 'Serramenti in Alluminio',
     category: 'Infissi in Alluminio',
     images: [
       '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-01.webp',
@@ -198,11 +198,38 @@ const REAL_PROJECTS = [
       '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-04.webp',
       '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-05.webp',
       '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-06.webp',
+    ],
+  },
+  {
+    title: 'Serramenti in Alluminio (Vecchia Milano)',
+    category: 'Infissi in Alluminio',
+    images: [
       '/lavori/categorie/alluminio-vecchia-milano/alluminio-vecchia-milano-01.webp',
       '/lavori/categorie/alluminio-vecchia-milano/alluminio-vecchia-milano-02.webp',
       '/lavori/categorie/alluminio-vecchia-milano/alluminio-vecchia-milano-03.webp',
       '/lavori/categorie/alluminio-vecchia-milano/alluminio-vecchia-milano-04.webp',
       '/lavori/categorie/alluminio-vecchia-milano/alluminio-vecchia-milano-05.webp',
+    ],
+  },
+  {
+    title: 'Portoni Condominio',
+    category: 'Portoni',
+    images: [
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-01.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-02.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-03.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-04.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-05.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-06.webp',
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-07.webp',
+    ],
+  },
+  {
+    title: 'Portoncino in PVC',
+    category: 'Portoni',
+    images: [
+      '/lavori/categorie/portoncini-pvc/portoncini-pvc-01.webp',
+      '/lavori/categorie/portoncini-pvc/portoncini-pvc-02.webp',
     ],
   },
   {
@@ -228,29 +255,8 @@ const REAL_PROJECTS = [
     ],
   },
   {
-    title: 'Portoni Condominiali',
-    category: 'Portoni & Portoncini',
-    images: [
-      '/lavori/categorie/portoni-condominiali/portoni-condominiali-01.webp',
-      '/lavori/categorie/portoni-condominiali/portoni-condominiali-02.webp',
-      '/lavori/categorie/portoni-condominiali/portoni-condominiali-03.webp',
-      '/lavori/categorie/portoni-condominiali/portoni-condominiali-04.webp',
-      '/lavori/categorie/portoni-condominiali/portoni-condominiali-05.webp',
-      '/lavori/categorie/portoni-condominiali/portoni-condominiali-06.webp',
-      '/lavori/categorie/portoni-condominiali/portoni-condominiali-07.webp',
-    ],
-  },
-  {
-    title: 'Portoncini in PVC',
-    category: 'Portoni & Portoncini',
-    images: [
-      '/lavori/categorie/portoncini-pvc/portoncini-pvc-01.webp',
-      '/lavori/categorie/portoncini-pvc/portoncini-pvc-02.webp',
-    ],
-  },
-  {
     title: 'Persiane in Alluminio',
-    category: 'Persiane & Inferriate',
+    category: 'Persiane e Inferriate',
     images: [
       '/lavori/categorie/persiane-alluminio/persiane-alluminio-01.webp',
       '/lavori/categorie/persiane-alluminio/persiane-alluminio-02.webp',
@@ -260,7 +266,7 @@ const REAL_PROJECTS = [
   },
   {
     title: 'Inferriate di Sicurezza',
-    category: 'Persiane & Inferriate',
+    category: 'Persiane e Inferriate',
     images: [
       '/lavori/inferriate-bianche-balcone.webp',
       '/lavori/persiane-inferriata-marrone.webp',
@@ -272,11 +278,52 @@ const PROJECT_FILTERS = [
   'Tutti',
   'Infissi in PVC',
   'Infissi in Alluminio',
+  'Portoni',
   'Porte Interne',
   'Porte Blindate',
-  'Portoni & Portoncini',
-  'Persiane & Inferriate',
+  'Persiane e Inferriate',
 ];
+
+const MACRO_SUMMARY_CARDS = [
+  {
+    title: 'Infissi in PVC',
+    category: 'Infissi in PVC',
+    subLabel: '3 Sottocartelle · Apri',
+    openFilter: 'Infissi in PVC',
+  },
+  {
+    title: 'Infissi in Alluminio',
+    category: 'Infissi in Alluminio',
+    subLabel: '2 Sottocartelle · Apri',
+    openFilter: 'Infissi in Alluminio',
+  },
+  {
+    title: 'Portoni',
+    category: 'Portoni',
+    subLabel: '2 Sottocartelle · Apri',
+    openFilter: 'Portoni',
+  },
+  {
+    title: 'Porte Interne',
+    category: 'Porte Interne',
+  },
+  {
+    title: 'Porte Blindate',
+    category: 'Porte Blindate',
+  },
+  {
+    title: 'Persiane e Inferriate',
+    category: 'Persiane e Inferriate',
+    subLabel: '2 Sottocartelle · Apri',
+    openFilter: 'Persiane e Inferriate',
+  },
+].map((card) => {
+  const children = REAL_PROJECTS.filter((p) => p.category === card.category);
+  return {
+    ...card,
+    images: children.flatMap((c) => c.images),
+  };
+});
 
 function ProjectCarouselCard({ project, onOpen }) {
   const [idx, setIdx] = useState(0);
@@ -446,20 +493,9 @@ export default function Home() {
     };
   }, []);
 
-  const pvcSummaryCard = {
-    title: 'Infissi in PVC',
-    category: 'Infissi in PVC',
-    subLabel: '3 Sottocartelle · Infissi, Complanari, Alzanti',
-    openFilter: 'Infissi in PVC',
-    images: REAL_PROJECTS.filter((p) => p.category === 'Infissi in PVC').flatMap((p) => p.images),
-  };
-
   const visibleProjects =
     projectFilter === 'Tutti'
-      ? [
-          pvcSummaryCard,
-          ...REAL_PROJECTS.filter((p) => p.category !== 'Infissi in PVC'),
-        ]
+      ? MACRO_SUMMARY_CARDS
       : REAL_PROJECTS.filter((p) => p.category === projectFilter);
 
   const prevSlide = () =>
