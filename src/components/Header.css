@@ -20,17 +20,20 @@
 }
 
 .header-topbar {
+  width: 100%;
   border-bottom: 1px solid rgba(24, 24, 27, 0.07);
   background: rgba(246, 245, 242, 0.92);
 }
 
 .header-topbar-inner {
+  width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0.36rem 2rem;
+  padding: 0.38rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
   font-size: 0.74rem;
   color: var(--text-secondary);
 }
