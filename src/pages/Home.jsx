@@ -165,15 +165,27 @@ const REAL_PROJECTS = [
     title: 'Infissi in PVC',
     category: 'Infissi in PVC',
     images: [
-      '/lavori/categorie/scorrevoli-alzanti-pvc/scorrevoli-alzanti-pvc-01.webp',
-      '/lavori/categorie/scorrevoli-alzanti-pvc/scorrevoli-alzanti-pvc-02.webp',
-      '/lavori/categorie/scorrevoli-alzanti-pvc/scorrevoli-alzanti-pvc-03.webp',
+      '/lavori/infissi-portafinestra-bianca.webp',
+      '/lavori/infissi-finestra-soggiorno.webp',
+    ],
+  },
+  {
+    title: 'Scorrevoli Complanari in PVC',
+    category: 'Infissi in PVC',
+    images: [
       '/lavori/categorie/scorrevoli-pvc-complanari/scorrevoli-pvc-complanari-01.webp',
       '/lavori/categorie/scorrevoli-pvc-complanari/scorrevoli-pvc-complanari-02.webp',
       '/lavori/categorie/scorrevoli-pvc-complanari/scorrevoli-pvc-complanari-03.webp',
       '/lavori/categorie/scorrevoli-pvc-complanari/scorrevoli-pvc-complanari-04.webp',
-      '/lavori/infissi-portafinestra-bianca.webp',
-      '/lavori/infissi-finestra-soggiorno.webp',
+    ],
+  },
+  {
+    title: 'Scorrevoli Alzanti in PVC',
+    category: 'Infissi in PVC',
+    images: [
+      '/lavori/categorie/scorrevoli-alzanti-pvc/scorrevoli-alzanti-pvc-01.webp',
+      '/lavori/categorie/scorrevoli-alzanti-pvc/scorrevoli-alzanti-pvc-02.webp',
+      '/lavori/categorie/scorrevoli-alzanti-pvc/scorrevoli-alzanti-pvc-03.webp',
     ],
   },
   {
@@ -244,7 +256,6 @@ const REAL_PROJECTS = [
       '/lavori/categorie/persiane-alluminio/persiane-alluminio-02.webp',
       '/lavori/categorie/persiane-alluminio/persiane-alluminio-03.webp',
       '/lavori/categorie/persiane-alluminio/persiane-alluminio-04.webp',
-      '/lavori/persiane-inferriata-marrone.webp',
     ],
   },
   {

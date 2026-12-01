@@ -525,7 +525,7 @@ export const productsData = {
       "Risultano pertanto robusti e sicuri mantenendo un'estetica classica valorizzando architettonicamente ogni abitazione.",
       "La gamma comprende varie versioni di persiane: Classica, Storico, Scurone, Scorrevole, Liberty, Firenze. Tutte le tipologie sono accomunate dalla ridotta manutenzione mantenendo la stessa estetica tradizionale delle persiane in legno."
     ],
-    image: '/persiane-alluminio-preview.webp',
+    image: '/inferriate-preview.webp',
     sidebar: [
       { title: 'Persiane alluminio AluK', items: ['Classica', 'Storica', 'Scorrevole', 'Scurone'] },
       { title: 'Oscuranti Fossati', items: ['Fossati - Giotto', 'Fossati - Raffaello', 'Fossati - Leonardo'] }
@@ -547,7 +547,7 @@ export const productsData = {
       'Storica': {
         brand: 'AluK Group',
         name: 'Persiana Storica',
-        image: '/profili/aluk-persiane-45p.jpg',
+        image: '/profili/aluk-persiana-storica.jpg',
         description:
           'Studiata per ristrutturazioni in centri storici o edifici vincolati, riproduce fedelmente l’estetica delle persiane tradizionali in legno con tutta la durata e sicurezza dell’alluminio.',
         note: 'Finiture effetto legno e ferramenta tradizionale su richiesta.',
@@ -827,67 +827,41 @@ export const productsData = {
   'zanzariere': {
     title: 'Zanzariere',
     category: 'Complementari',
-    headline: 'Zanzariere',
-    subtitle: 'Zanzariere, oscuranti, avvolgibili',
+    headline: 'Zanzariere Bettio',
+    subtitle: 'Scorrimento laterale senza barriere a pavimento',
     description: [
-      "Senza fili, modulare e soprattutto integrato con l'azionamento delle tapparelle. CONFIGURAZIONE BASE a partire da 999,00 euro Installazione esclusa!",
-      "La CONFIGURAZIONE BASE comprende: 1 Unità di controllo con modulo GSM + 1 Tastiera LCD con badge + 1 Sirena da esterno + 2 sensori volumetrici da interno."
+      'Le zanzariere Bettio della famiglia Scenica® eliminano completamente il binario a pavimento, garantendo un passaggio libero, sicuro e privo di ostacoli per porte, portefinestre e finestre.',
+      'Proponiamo i due modelli di punta: Neoscenica® (con tecnologia anticimice e sistema antivento brevettato ANIMA21®) e Picoscenica® (ingombro ultra-ridotto di soli 25 mm ideale anche negli spazi più stretti).'
     ],
     image: '/zanzariere-preview.webp',
     sidebar: [
-      { title: 'Bettio — Per porte e finestre', items: ['Scenica', 'Miniscenica', 'Susy Elite', 'Beta'] }
+      { title: 'Bettio — Senza barriere', items: ['Neoscenica', 'Picoscenica'] }
     ],
     profileDetails: {
-      'Scenica': {
+      'Neoscenica': {
         brand: 'Bettio',
-        name: 'Zanzariera Scenica®',
-        image: '/profili/bettio-scenica.jpg',
+        name: 'Zanzariera Neoscenica®',
+        image: '/profili/bettio-neoscenica.jpg',
         description:
-          'Zanzariera avvolgibile a scorrimento laterale totalmente priva di guide a pavimento e profili di riscontro: la barra maniglia si ferma in qualsiasi posizione per un passaggio sicuro e senza barriere.',
-        note: 'Sistema antivento brevettato Bettio con rete in fibra di vetro e PVC.',
+          'L’evoluzione più avanzata della zanzariera laterale senza barriere a pavimento: combina la protezione anticimice integrata con il sistema antivento brevettato ANIMA21® per una tenuta superiore anche su grandi aperture.',
+        note: 'Uscita centrale simmetrica nella versione a 2 ante; installabile in vista, ad incasso o con attacco frontale.',
         specs: [
-          { label: 'Barriere a Pavimento', value: 'Assenti (ideale per bambini, anziani e disabili)' },
-          { label: 'Resistenza al Vento', value: 'Classe 4 con bottoni antivento saldati' },
-          { label: 'Dimensioni Max', value: 'Fino a 3000 × 2800 mm (2 ante)' }
+          { label: 'Barriere a Pavimento', value: 'Assenti · Fermata in qualsiasi posizione' },
+          { label: 'Protezione', value: 'Tecnologia anticimice + antivento ANIMA21® (Classe 6)' },
+          { label: 'Ingombro & Dimensioni', value: '46–51 mm · 1 anta fino a 2500×3400 mm · 2 ante fino a 5000×3400 mm' }
         ]
       },
-      'Miniscenica': {
+      'Picoscenica': {
         brand: 'Bettio',
-        name: 'Miniscenica® evo',
-        image: '/profili/bettio-miniscenica.jpg',
+        name: 'Zanzariera Picoscenica®',
+        image: '/profili/bettio-picoscenica.jpg',
         description:
-          'Tutta la tecnologia senza barriere di Scenica in un ingombro ridottissimo di soli 43 mm (50 mm nella versione ad incasso). Completamente reversibile destra/sinistra con installazione facilitata.',
-        note: 'Disponibile in versione in vista (43 mm) o ad incasso (50 mm).',
+          'Tutta la tecnologia senza barriere della linea Scenica® racchiusa in uno spazio d’ingombro record di soli 25 mm. Completamente reversibile destra/sinistra, con guida antivento brevettata e posa anche senza viti.',
+        note: 'Ideale per vani con pochissimo spazio tra finestra e persiana o tapparella.',
         specs: [
-          { label: 'Ingombro Cassonetto', value: '43 mm in vista · 50 mm versione Incasso' },
-          { label: 'Resistenza al Vento', value: 'Classe 4 certificata' },
-          { label: 'Dimensioni Max', value: '1 anta fino a 1500×2800 mm · 2 ante fino a 3000×2800 mm' }
-        ]
-      },
-      'Susy Elite': {
-        brand: 'Zanzar Sistem',
-        name: 'Zanzariera Susy Elite',
-        image: '/profili/zanzar-susy.jpg',
-        description:
-          'Zanzariera avvolgibile laterale a molla per porte e portefinestre con cassonetto da 50 mm, chiusura magnetica integrata e guida inferiore ribassata asportabile e calpestabile da soli 15 mm.',
-        note: 'Disponibile a 1 o 2 ante, anche con freno rallentatore Adagio e rete Sunox antibatterica.',
-        specs: [
-          { label: 'Ingombro Cassonetto', value: '50 mm · Guida inferiore calpestabile 15 mm' },
-          { label: 'Chiusura', value: 'Magnetica a tutta altezza per perfetta aderenza' },
-          { label: 'Rete', value: 'Fibra di vetro, a fasce alta visibilità o Sunox antibatterica' }
-        ]
-      },
-      'Beta': {
-        brand: 'Bettio & Zanzar',
-        name: 'Zanzariera Laterale Beta',
-        image: '/profili/bettio-miniscenica.jpg',
-        description:
-          'Zanzariera laterale avvolgibile a molla per portefinestre caratterizzata da un elegante cassonetto stondato, completamente reversibile e dotata di cuffie telescopiche per una posa perfetta.',
-        note: 'Disponibile a battente singolo o doppio con blocco anta e frizione opzionale.',
-        specs: [
-          { label: 'Design', value: 'Cassonetto stondato con movimento laterale fluido' },
-          { label: 'Installazione', value: 'Reversibile destra/sinistra con cuffie telescopiche' },
-          { label: 'Configurazione', value: '1 anta o 2 ante con frizione rallentata opzionale' }
+          { label: 'Ingombro Totale', value: 'Solo 25 mm · Zero guide a pavimento' },
+          { label: 'Reversibilità & Posa', value: 'Reversibile DX/SX · Montaggio a viti o biadesivo speciale' },
+          { label: 'Dimensioni Max', value: '1 anta fino a 1380×2800 mm · 2 ante fino a 2760×2800 mm' }
         ]
       }
     }
