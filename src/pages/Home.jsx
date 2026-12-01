@@ -162,48 +162,139 @@ const LOGO_STRIP_BRANDS = [
 
 const REAL_PROJECTS = [
   {
-    title: 'Portafinestra a 3 Ante in PVC',
-    category: 'Infissi',
-    image: '/lavori/infissi-portafinestra-bianca.webp',
+    title: 'Infissi in PVC',
+    category: 'Infissi in PVC',
+    images: [
+      '/lavori/infissi-portafinestra-bianca.webp',
+      '/lavori/infissi-finestra-soggiorno.webp',
+    ],
   },
   {
-    title: 'Finestra Panoramica Soggiorno',
-    category: 'Infissi',
-    image: '/lavori/infissi-finestra-soggiorno.webp',
+    title: 'Infissi in Alluminio',
+    category: 'Infissi in Alluminio',
+    images: [
+      '/dopo1b.png',
+      '/dopo2b.png',
+    ],
   },
   {
-    title: 'Porta Scorrevole Laccata Bianca',
+    title: 'Porte Interne',
     category: 'Porte Interne',
-    image: '/lavori/porte-interne-scorrevole.webp',
+    images: [
+      '/lavori/porte-interne-scorrevole.webp',
+      '/lavori/porte-interne-battenti.webp',
+    ],
   },
   {
-    title: 'Porte Interne Pantografate',
-    category: 'Porte Interne',
-    image: '/lavori/porte-interne-battenti.webp',
-  },
-  {
-    title: 'Porta Blindata Effetto Legno',
+    title: 'Porte Blindate',
     category: 'Porte Blindate',
-    image: '/lavori/porta-blindata-legno.webp',
-  },
-  {
-    title: 'Ingresso Blindato con Vetri Satinati',
-    category: 'Porte Blindate',
-    image: '/lavori/porta-blindata-bianca.webp',
-  },
-  {
-    title: 'Persiane e Inferriata su Misura',
-    category: 'Persiane & Inferriate',
-    image: '/lavori/persiane-inferriata-marrone.webp',
-  },
-  {
-    title: 'Inferriate di Sicurezza per Balcone',
-    category: 'Persiane & Inferriate',
-    image: '/lavori/inferriate-bianche-balcone.webp',
+    images: [
+      '/lavori/porta-blindata-legno.webp',
+      '/lavori/porta-blindata-bianca.webp',
+    ],
   },
 ];
 
-const PROJECT_FILTERS = ['Tutti', 'Infissi', 'Porte Interne', 'Porte Blindate', 'Persiane & Inferriate'];
+const PROJECT_FILTERS = [
+  'Tutti',
+  'Infissi in PVC',
+  'Infissi in Alluminio',
+  'Porte Interne',
+  'Porte Blindate',
+];
+
+function ProjectCarouselCard({ project, onOpen }) {
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const total = project.images.length;
+
+  useEffect(() => {
+    if (paused || total <= 1) return;
+    const timer = setInterval(() => {
+      setIdx((prev) => (prev + 1) % total);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [paused, total]);
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onClick={() => onOpen(project, idx)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpen(project, idx);
+        }
+      }}
+      className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 text-left shadow-sm transition hover:shadow-xl"
+    >
+      {project.images.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt={project.title}
+          loading="lazy"
+          className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-105 ${
+            i === idx ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      ))}
+
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/20 opacity-85 transition group-hover:opacity-100" />
+
+      {total > 1 && (
+        <>
+          <div className="absolute inset-x-4 top-3 z-10 flex gap-1.5">
+            {project.images.map((src, i) => (
+              <span
+                key={src}
+                className={`h-1 flex-1 rounded-full transition-all duration-300 ${
+                  i === idx ? 'bg-brand' : 'bg-white/40'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            aria-label="Foto precedente"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIdx((prev) => (prev - 1 + total) % total);
+            }}
+            className="absolute left-2.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-sm transition hover:bg-brand group-hover:opacity-100"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Foto successiva"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIdx((prev) => (prev + 1) % total);
+            }}
+            className="absolute right-2.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-sm transition hover:bg-brand group-hover:opacity-100"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </>
+      )}
+
+      <div className="absolute inset-x-0 bottom-0 z-10 p-4">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">
+          {project.category}
+        </p>
+        <p className="mt-1 font-heading text-lg leading-snug text-white">
+          {project.title}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 const GOOGLE_REVIEWS = [
   {
@@ -870,28 +961,11 @@ export default function Home() {
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {visibleProjects.map((project) => (
-              <button
-                key={project.image}
-                type="button"
-                onClick={() => setLightboxProject(project)}
-                className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 text-left shadow-sm transition hover:shadow-xl"
-              >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-85 transition group-hover:opacity-100" />
-                <div className="absolute inset-x-0 bottom-0 p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">
-                    {project.category}
-                  </p>
-                  <p className="mt-1 font-heading text-lg leading-snug text-white">
-                    {project.title}
-                  </p>
-                </div>
-              </button>
+              <ProjectCarouselCard
+                key={project.title}
+                project={project}
+                onOpen={(proj, imageIndex) => setLightboxProject({ project: proj, imageIndex })}
+              />
             ))}
           </div>
         </div>
@@ -916,16 +990,59 @@ export default function Home() {
             >
               <X className="h-5 w-5" />
             </button>
+
+            {lightboxProject.project.images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Foto precedente"
+                  onClick={() =>
+                    setLightboxProject((prev) => ({
+                      ...prev,
+                      imageIndex:
+                        (prev.imageIndex - 1 + prev.project.images.length) %
+                        prev.project.images.length,
+                    }))
+                  }
+                  className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/65 text-white transition hover:bg-brand"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Foto successiva"
+                  onClick={() =>
+                    setLightboxProject((prev) => ({
+                      ...prev,
+                      imageIndex: (prev.imageIndex + 1) % prev.project.images.length,
+                    }))
+                  }
+                  className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/65 text-white transition hover:bg-brand"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+
             <img
-              src={lightboxProject.image}
-              alt={lightboxProject.title}
+              src={lightboxProject.project.images[lightboxProject.imageIndex]}
+              alt={lightboxProject.project.title}
               className="max-h-[80vh] w-auto object-contain"
             />
-            <div className="border-t border-neutral-200 bg-white px-5 py-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">
-                {lightboxProject.category}
-              </p>
-              <p className="font-heading text-lg text-neutral-900">{lightboxProject.title}</p>
+            <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-5 py-3.5">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">
+                  {lightboxProject.project.category}
+                </p>
+                <p className="font-heading text-lg text-neutral-900">
+                  {lightboxProject.project.title}
+                </p>
+              </div>
+              {lightboxProject.project.images.length > 1 && (
+                <span className="text-xs font-semibold text-neutral-500">
+                  {lightboxProject.imageIndex + 1} / {lightboxProject.project.images.length}
+                </span>
+              )}
             </div>
           </div>
         </div>

@@ -293,7 +293,7 @@ export default function ChiSiamoPage() {
 
       {/* Founder / Leadership Section */}
       <section className="border-t border-neutral-200 bg-white py-14 sm:py-16">
-        <div className="container">
+        <div className="container space-y-8">
           <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 rounded-2xl border border-neutral-200 bg-[#faf9f7] p-6 shadow-sm sm:p-10 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-5">
               <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
@@ -337,6 +337,49 @@ export default function ChiSiamoPage() {
                   <Phone className="h-4 w-4 text-brand" />
                   02 45708405
                 </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 rounded-2xl border border-neutral-200 bg-[#faf9f7] p-6 shadow-sm sm:p-10 md:grid-cols-12 md:gap-10">
+            <div className="md:col-span-5">
+              <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
+                <img
+                  src="/gaia-margutti.jpg"
+                  alt="Gaia Margutti — Emme.Gi Serramenti"
+                  className="aspect-[3/4] w-full object-cover object-top"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-4 md:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+                Seconda Generazione · Dal 2020
+              </p>
+              <h2 className="font-heading text-3xl text-neutral-900 sm:text-4xl">
+                Gaia Margutti
+              </h2>
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                Amministrazione · Preventivi · Accoglienza Showroom
+              </p>
+              <p className="text-sm leading-relaxed text-neutral-600">
+                Dal 2020 in azienda al fianco del padre, Gaia Margutti segue personalmente
+                l’amministrazione, l’elaborazione dei preventivi e l’accoglienza nello showroom di
+                Buccinasco.
+              </p>
+              <p className="text-sm leading-relaxed text-neutral-600">
+                È il punto di riferimento diretto per chi cerca chiarezza su soluzioni su misura,
+                tempi di consegna e pratiche di detrazione fiscale, accompagnando ogni cliente dalla
+                prima visita in sede fino al completamento del lavoro.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  to="/contatti"
+                  className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-800 transition hover:border-brand hover:text-brand"
+                >
+                  Prenota una Visita in Showroom
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
           </div>
