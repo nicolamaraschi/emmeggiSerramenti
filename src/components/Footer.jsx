@@ -145,6 +145,40 @@ export default function Footer() {
                 <MessageCircle className="h-4 w-4" />
                 Scrivici su WhatsApp
               </a>
+
+              <div className="pt-2">
+                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
+                  Seguici sui Social
+                </p>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="https://www.instagram.com/emmegi_serramenti/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram Emme.Gi Serramenti"
+                    className="inline-flex items-center gap-2 rounded-lg border border-neutral-900/15 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 transition hover:border-brand hover:text-brand"
+                  >
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
+                    Instagram
+                  </a>
+                  <a
+                    href="https://www.facebook.com/emmegiserramenti/?locale=it_IT"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook Emme.Gi Serramenti"
+                    className="inline-flex items-center gap-2 rounded-lg border border-neutral-900/15 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 transition hover:border-brand hover:text-brand"
+                  >
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.7V5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.3v3H10v8h3.5z" />
+                    </svg>
+                    Facebook
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
