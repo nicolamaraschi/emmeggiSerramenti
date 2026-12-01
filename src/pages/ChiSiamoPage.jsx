@@ -28,6 +28,31 @@ const SHOWROOM_SLIDES = [
     title: 'Sala Espositiva Interna',
     caption: 'Profili in alluminio, PVC, legno-alluminio, porte e campioni finiture dal vivo',
   },
+  {
+    src: '/azienda/azienda-produzione-01.webp',
+    title: 'Reparto Produzione Interno',
+    caption: 'La nostra officina interna dove realizziamo direttamente i serramenti in alluminio',
+  },
+  {
+    src: '/azienda/azienda-produzione-02.webp',
+    title: 'Centro di Taglio a Doppia Testa',
+    caption: 'Macchinari professionali per il taglio millimetrico dei profili in alluminio',
+  },
+  {
+    src: '/azienda/azienda-produzione-03.webp',
+    title: 'Lavorazione Profili Taglio Termico',
+    caption: 'Precisione artigianale e controllo qualità su ogni singolo telaio prodotto',
+  },
+  {
+    src: '/azienda/azienda-produzione-04.webp',
+    title: 'Magazzino Profili & Finiture',
+    caption: 'Ampia disponibilità di barre in alluminio in molteplici tinte RAL ed effetto legno',
+  },
+  {
+    src: '/azienda/azienda-produzione-05.webp',
+    title: 'Reparto Cesoia & Pressopiegatura',
+    caption: 'Lavorazioni su misura per scossaline, lamiere e finiture dedicate al cantiere',
+  },
 ];
 
 const STORY_POINTS = [
@@ -247,7 +272,7 @@ export default function ChiSiamoPage() {
                   </p>
 
                   {/* Clickable Thumbnail Strip */}
-                  <div className="mt-4 grid grid-cols-3 gap-2.5">
+                  <div className="mt-4 grid grid-cols-4 gap-2">
                     {SHOWROOM_SLIDES.map((slide, idx) => {
                       const active = idx === activeSlide;
                       return (
