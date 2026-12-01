@@ -83,58 +83,112 @@ export default function Header() {
 
   const isHomepage = location.pathname === '/';
 
+  const leftCategories = ['INFISSI', 'PORTE'];
+  const rightCategories = ['PERSIANE', 'COMPLEMENTARI'];
+
+  const renderCategoryDropdown = (category) => (
+    <div
+      key={category}
+      className="nav-item-wrapper"
+      onMouseEnter={() => setActiveDropdown(category)}
+      onMouseLeave={() => setActiveDropdown(null)}
+    >
+      <span className="nav-link" style={{ cursor: 'default' }}>
+        {category}
+      </span>
+
+      <div className={`dropdown-menu ${activeDropdown === category ? 'active' : ''}`}>
+        {menuData[category].map((item, index) => (
+          <Link key={index} to={`/${category.toLowerCase()}/${item.slug}`} className="dropdown-item">
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <>
       <header className={`glass-header ${!isScrolled && isHomepage ? 'transparent' : ''}`}>
+        {/* Desktop Top Utility Bar: Phone, Email & Social Icons */}
+        <div className="header-topbar desktop-only">
+          <div className="header-topbar-inner">
+            <div className="topbar-contacts">
+              <a href="tel:+390245708405" className="topbar-link" title="Chiama 02 45708405">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>02 45708405</span>
+              </a>
+              <span className="topbar-sep" aria-hidden="true">·</span>
+              <a href="mailto:emmegiserramenti@gmail.com" className="topbar-link" title="Scrivi a emmegiserramenti@gmail.com">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>emmegiserramenti@gmail.com</span>
+              </a>
+            </div>
+
+            <div className="topbar-socials">
+              <span className="topbar-location">Via Torricelli, 2 · Buccinasco (MI)</span>
+              <span className="topbar-sep" aria-hidden="true">·</span>
+              <a
+                href="https://www.instagram.com/emmegi_serramenti/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram Emme.Gi Serramenti"
+                title="Instagram"
+                className="topbar-social-btn"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href="https://www.facebook.com/emmegiserramenti/?locale=it_IT"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook Emme.Gi Serramenti"
+                title="Facebook"
+                className="topbar-social-btn"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.7V5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.3v3H10v8h3.5z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="header-container">
-          <Link to="/" className="logo-container">
-            <img src="/logo-emmegi.png" alt="Emmegi Serramenti Logo" className="logo-img" />
-          </Link>
-          
-          {/* Desktop Nav */}
-          <nav className="nav-links desktop-only">
+          {/* Desktop Left Symmetrical Nav (4 items) */}
+          <nav className="nav-links nav-links-left desktop-only">
             <Link to="/" className="nav-link">
               HOME
             </Link>
             <Link to="/chi-siamo" className="nav-link">
               CHI SIAMO
             </Link>
-            {Object.entries(menuData).map(([category, items]) => (
-              <div 
-                key={category} 
-                className="nav-item-wrapper"
-                onMouseEnter={() => setActiveDropdown(category)}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
-                <span className="nav-link" style={{cursor: 'default'}}>
-                  {category}
-                </span>
-                
-                <div className={`dropdown-menu ${activeDropdown === category ? 'active' : ''}`}>
-                  {items.map((item, index) => (
-                    <Link key={index} to={`/${category.toLowerCase()}/${item.slug}`} className="dropdown-item">
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ))}
+            {leftCategories.map(renderCategoryDropdown)}
+          </nav>
 
+          {/* Centered Brand Logo */}
+          <Link to="/" className="logo-container">
+            <img src="/logo-emmegi.png" alt="Emmegi Serramenti Logo" className="logo-img" />
+          </Link>
+
+          {/* Desktop Right Symmetrical Nav (4 items) */}
+          <nav className="nav-links nav-links-right desktop-only">
+            {rightCategories.map(renderCategoryDropdown)}
             <Link to="/#contatti" className="nav-link">
               CONTATTI
             </Link>
-
-            <Link to="/preventivo" className="nav-link" style={{ color: 'var(--accent-brand)' }}>
+            <Link to="/preventivo" className="nav-link nav-link-cta">
               PREVENTIVO
             </Link>
-            
-            {/* Direct Call Button in Header */}
-            <a href="tel:+390245708405" className="header-phone-btn" title="Chiama subito 02 45708405">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="header-phone-icon">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              <span className="header-phone-number">02 45708405</span>
-            </a>
           </nav>
 
           {/* Mobile Right Controls: Call Button + Hamburger */}
