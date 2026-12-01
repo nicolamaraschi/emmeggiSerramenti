@@ -288,33 +288,35 @@ const MACRO_SUMMARY_CARDS = [
   {
     title: 'Infissi in PVC',
     category: 'Infissi in PVC',
-    subLabel: '3 Sottocartelle · Apri',
+    subLabel: 'Serramenti in PVC · Scorrevoli Complanari · Scorrevole Alzante',
     openFilter: 'Infissi in PVC',
   },
   {
     title: 'Infissi in Alluminio',
     category: 'Infissi in Alluminio',
-    subLabel: '2 Sottocartelle · Apri',
+    subLabel: 'Serramenti in Alluminio · Vecchia Milano',
     openFilter: 'Infissi in Alluminio',
   },
   {
     title: 'Portoni',
     category: 'Portoni',
-    subLabel: '2 Sottocartelle · Apri',
+    subLabel: 'Portoni Condominio · Portoncino in PVC',
     openFilter: 'Portoni',
   },
   {
     title: 'Porte Interne',
     category: 'Porte Interne',
+    subLabel: 'Scorrevoli e battenti su misura',
   },
   {
     title: 'Porte Blindate',
     category: 'Porte Blindate',
+    subLabel: 'Sicurezza certificata e rivestimenti su misura',
   },
   {
     title: 'Persiane e Inferriate',
     category: 'Persiane e Inferriate',
-    subLabel: '2 Sottocartelle · Apri',
+    subLabel: 'Persiane in Alluminio · Inferriate di Sicurezza',
     openFilter: 'Persiane e Inferriate',
   },
 ].map((card) => {
@@ -351,7 +353,7 @@ function ProjectCarouselCard({ project, onOpen }) {
           onOpen(project, idx);
         }
       }}
-      className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 text-left shadow-sm transition hover:shadow-xl"
+      className="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 text-left shadow-sm transition hover:shadow-xl"
     >
       {project.images.map((src, i) => (
         <img
@@ -406,17 +408,25 @@ function ProjectCarouselCard({ project, onOpen }) {
         </>
       )}
 
-      <div className="absolute inset-x-0 bottom-0 z-10 p-4">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">
-          {project.category}
-        </p>
-        <p className="mt-1 font-heading text-lg leading-snug text-white">
-          {project.title}
-        </p>
+      <div className="absolute inset-x-0 bottom-0 z-10 p-5">
+        {project.title !== project.category && (
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">
+            {project.category}
+          </p>
+        )}
+        <div className="mt-1 flex items-center justify-between gap-2">
+          <p className="font-heading text-2xl leading-snug text-white">
+            {project.title}
+          </p>
+          {project.openFilter && (
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur-sm transition group-hover:border-brand group-hover:bg-brand">
+              <ArrowUpRight className="h-4 w-4" />
+            </span>
+          )}
+        </div>
         {project.subLabel && (
-          <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-white/85">
+          <p className="mt-1.5 text-xs leading-relaxed text-neutral-200">
             {project.subLabel}
-            <ArrowUpRight className="h-3.5 w-3.5 text-brand" />
           </p>
         )}
       </div>
@@ -1017,17 +1027,15 @@ export default function Home() {
       {/* REAL INSTALLATIONS GALLERY */}
       <section className="border-t border-neutral-200 bg-[#f6f5f2] py-20 sm:py-24">
         <div className="container">
-          <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand">
-                Installazioni Reali · Milano Sud
-              </p>
-              <h2 className="mt-2 font-heading text-3xl text-neutral-900 sm:text-4xl">
-                Alcune nostre realizzazioni
-              </h2>
-            </div>
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+              Installazioni Reali · Milano Sud
+            </p>
+            <h2 className="mt-2 font-heading text-3xl text-neutral-900 sm:text-4xl">
+              Alcune nostre realizzazioni
+            </h2>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
               {PROJECT_FILTERS.map((filter) => {
                 const active = projectFilter === filter;
                 return (
@@ -1035,11 +1043,11 @@ export default function Home() {
                     key={filter}
                     type="button"
                     onClick={() => setProjectFilter(filter)}
-                    className={`cursor-pointer border-b-2 pb-1.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${
+                    className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] transition ${
                       active
-                        ? 'border-brand text-brand'
-                        : 'border-transparent text-neutral-500 hover:text-neutral-900'
-                    } px-2`}
+                        ? 'border-brand bg-brand text-white shadow-xs'
+                        : 'border-neutral-300 bg-white text-neutral-600 hover:border-brand hover:text-brand'
+                    }`}
                   >
                     {filter}
                   </button>
@@ -1048,7 +1056,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visibleProjects.map((project) => (
               <ProjectCarouselCard
                 key={project.title}
