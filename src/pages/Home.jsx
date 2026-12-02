@@ -192,8 +192,6 @@ const REAL_PROJECTS = [
     title: 'Serramenti in Alluminio',
     category: 'Infissi in Alluminio',
     images: [
-      '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-07.webp',
-      '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-08.webp',
       '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-01.webp',
       '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-02.webp',
       '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-03.webp',
@@ -217,7 +215,6 @@ const REAL_PROJECTS = [
     title: 'Portoni Condominio',
     category: 'Portoni',
     images: [
-      '/lavori/categorie/portoni-condominiali/portoni-condominiali-08.webp',
       '/lavori/categorie/portoni-condominiali/portoni-condominiali-01.webp',
       '/lavori/categorie/portoni-condominiali/portoni-condominiali-02.webp',
       '/lavori/categorie/portoni-condominiali/portoni-condominiali-03.webp',
@@ -687,7 +684,7 @@ export default function Home() {
                 La Nostra Azienda · Dal 1990
               </p>
               <h2 className="mt-2 font-heading text-3xl text-neutral-900 sm:text-4xl">
-                Oltre 35 anni di serramenti su misura
+                Serramenti su misura, dalla nostra fabbrica a casa tua
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
                 Dallo showroom di Buccinasco alle oltre 22.000 installazioni reali: scopri come
