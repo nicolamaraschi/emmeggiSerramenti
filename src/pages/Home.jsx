@@ -711,7 +711,7 @@ export default function Home() {
               <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#0f1012] shadow-lg">
                 <video
                   src="/videos/emmegi-signature.mp4"
-                  poster="/dopo1b.png"
+                  poster="/imm-terrazzo.jpg"
                   controls
                   autoPlay
                   muted
