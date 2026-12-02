@@ -156,7 +156,7 @@ const PARTNERS = [
     to: '/complementari/zanzariere',
   },
   {
-    category: 'Porte Interne · Cataloghi',
+    category: 'Porte Interne',
     brand: 'Parma Porte & Bertolotto',
     logo: '/logo_bertolottoPorte.webp',
     logos: ['/logo_parmaporte.png', '/logo_bertolottoPorte.webp'],
@@ -963,7 +963,7 @@ export default function Home() {
                           0{idx + 1}
                         </span>
                         <span
-                          className={`font-heading text-2xl tracking-wide transition-all duration-300 sm:text-3xl ${
+                          className={`font-heading text-2xl tracking-wide transition-all duration-300 sm:whitespace-nowrap sm:text-[26px] xl:text-3xl ${
                             isActive
                               ? 'translate-x-2 text-neutral-900'
                               : 'text-neutral-500 group-hover:translate-x-2 group-hover:text-neutral-900'
@@ -973,9 +973,9 @@ export default function Home() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3 pl-8 sm:pl-0">
+                      <div className="flex shrink-0 items-center gap-3 pl-8 sm:pl-0">
                         <span
-                          className={`text-xs uppercase tracking-[0.18em] transition-colors duration-300 ${
+                          className={`whitespace-nowrap text-xs uppercase tracking-[0.18em] transition-colors duration-300 ${
                             isActive
                               ? 'text-brand'
                               : 'text-neutral-500 group-hover:text-brand'
@@ -984,7 +984,7 @@ export default function Home() {
                           {partner.category}
                         </span>
                         <ArrowUpRight
-                          className={`h-4 w-4 transition-all duration-300 ${
+                          className={`h-4 w-4 shrink-0 transition-all duration-300 ${
                             isActive
                               ? 'translate-x-0.5 -translate-y-0.5 text-brand opacity-100'
                               : 'text-neutral-400 opacity-60 group-hover:text-brand group-hover:opacity-100'
@@ -997,35 +997,15 @@ export default function Home() {
                   return (
                     <li key={partner.brand}>
                       {partner.catalogs ? (
-                        <div
+                        <button
+                          type="button"
+                          onClick={() => setActiveCatalogBrand(partner)}
                           onMouseEnter={() => setActivePartner(idx)}
                           onFocus={() => setActivePartner(idx)}
-                          className="py-6 sm:py-7"
+                          className="group flex w-full cursor-pointer flex-col justify-between gap-2 py-6 text-left transition-all duration-300 sm:flex-row sm:items-baseline sm:py-7"
                         >
-                          <button
-                            type="button"
-                            onClick={() => setActiveCatalogBrand(partner)}
-                            className="group flex w-full cursor-pointer flex-col justify-between gap-2 text-left transition-all duration-300 sm:flex-row sm:items-baseline"
-                          >
-                            {rowInner}
-                          </button>
-
-                          {/* Direct 1-click official catalogs right inside the row */}
-                          <div className="mt-4 flex flex-wrap gap-2 pl-8">
-                            {partner.catalogs.map((cat) => (
-                              <a
-                                key={cat.url}
-                                href={cat.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 shadow-2xs transition hover:border-brand hover:bg-brand hover:text-white"
-                              >
-                                <span>{cat.label}</span>
-                                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-                              </a>
-                            ))}
-                          </div>
-                        </div>
+                          {rowInner}
+                        </button>
                       ) : (
                         <Link
                           to={partner.to}
