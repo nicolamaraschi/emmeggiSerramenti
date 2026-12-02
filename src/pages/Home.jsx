@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -996,15 +997,35 @@ export default function Home() {
                   return (
                     <li key={partner.brand}>
                       {partner.catalogs ? (
-                        <button
-                          type="button"
-                          onClick={() => setActiveCatalogBrand(partner)}
+                        <div
                           onMouseEnter={() => setActivePartner(idx)}
                           onFocus={() => setActivePartner(idx)}
-                          className="group flex w-full cursor-pointer flex-col justify-between gap-2 py-6 text-left transition-all duration-300 sm:flex-row sm:items-baseline sm:py-7"
+                          className="py-6 sm:py-7"
                         >
-                          {rowInner}
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() => setActiveCatalogBrand(partner)}
+                            className="group flex w-full cursor-pointer flex-col justify-between gap-2 text-left transition-all duration-300 sm:flex-row sm:items-baseline"
+                          >
+                            {rowInner}
+                          </button>
+
+                          {/* Direct 1-click official catalogs right inside the row */}
+                          <div className="mt-4 flex flex-wrap gap-2 pl-8">
+                            {partner.catalogs.map((cat) => (
+                              <a
+                                key={cat.url}
+                                href={cat.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 shadow-2xs transition hover:border-brand hover:bg-brand hover:text-white"
+                              >
+                                <span>{cat.label}</span>
+                                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                              </a>
+                            ))}
+                          </div>
+                        </div>
                       ) : (
                         <Link
                           to={partner.to}
@@ -1070,84 +1091,86 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Official Brand Catalogs Modal */}
-        {activeCatalogBrand && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            onClick={() => setActiveCatalogBrand(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-          >
+        {/* Official Brand Catalogs Modal (rendered in body portal) */}
+        {activeCatalogBrand &&
+          createPortal(
             <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl sm:p-8"
+              role="dialog"
+              aria-modal="true"
+              onClick={() => setActiveCatalogBrand(null)}
+              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
             >
-              <button
-                type="button"
-                onClick={() => setActiveCatalogBrand(null)}
-                aria-label="Chiudi cataloghi"
-                className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition hover:border-brand hover:text-brand"
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl sm:p-8"
               >
-                <X className="h-5 w-5" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveCatalogBrand(null)}
+                  aria-label="Chiudi cataloghi"
+                  className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition hover:border-brand hover:text-brand"
+                >
+                  <X className="h-5 w-5" />
+                </button>
 
-              <div className="mb-6 flex flex-col items-start gap-3 border-b border-neutral-200 pb-5">
-                <div className="flex flex-wrap items-center gap-4">
-                  {(activeCatalogBrand.logos || [activeCatalogBrand.logo]).map((logoSrc) => (
-                    <img
-                      key={logoSrc}
-                      src={logoSrc}
-                      alt={activeCatalogBrand.brand}
-                      className="h-8 w-auto max-w-[160px] object-contain"
-                    />
+                <div className="mb-6 flex flex-col items-start gap-3 border-b border-neutral-200 pb-5">
+                  <div className="flex flex-wrap items-center gap-4">
+                    {(activeCatalogBrand.logos || [activeCatalogBrand.logo]).map((logoSrc) => (
+                      <img
+                        key={logoSrc}
+                        src={logoSrc}
+                        alt={activeCatalogBrand.brand}
+                        className="h-8 w-auto max-w-[160px] object-contain"
+                      />
+                    ))}
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
+                      Cataloghi Ufficiali
+                    </p>
+                    <h3 className="mt-1 font-heading text-2xl text-neutral-900">
+                      Sfoglia le collezioni {activeCatalogBrand.brand}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="max-h-[60vh] space-y-3 overflow-y-auto pr-1">
+                  {activeCatalogBrand.catalogs.map((cat) => (
+                    <a
+                      key={cat.url}
+                      href={cat.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-[#faf9f7] px-4 py-3.5 transition hover:border-brand hover:bg-white hover:shadow-sm"
+                    >
+                      <div>
+                        <p className="font-semibold text-neutral-900 transition group-hover:text-brand">
+                          {cat.label}
+                        </p>
+                        <p className="mt-0.5 text-xs text-neutral-500">{cat.subtitle}</p>
+                      </div>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-700 transition group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </a>
                   ))}
                 </div>
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
-                    Cataloghi Ufficiali
-                  </p>
-                  <h3 className="mt-1 font-heading text-2xl text-neutral-900">
-                    Sfoglia le collezioni {activeCatalogBrand.brand}
-                  </h3>
-                </div>
-              </div>
 
-              <div className="max-h-[60vh] space-y-3 overflow-y-auto pr-1">
-                {activeCatalogBrand.catalogs.map((cat) => (
-                  <a
-                    key={cat.url}
-                    href={cat.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-[#faf9f7] px-4 py-3.5 transition hover:border-brand hover:bg-white hover:shadow-sm"
-                  >
-                    <div>
-                      <p className="font-semibold text-neutral-900 transition group-hover:text-brand">
-                        {cat.label}
-                      </p>
-                      <p className="mt-0.5 text-xs text-neutral-500">{cat.subtitle}</p>
-                    </div>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-700 transition group-hover:border-brand group-hover:bg-brand group-hover:text-white">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </a>
-                ))}
+                {activeCatalogBrand.to && (
+                  <div className="mt-5 border-t border-neutral-200 pt-4 text-right">
+                    <Link
+                      to={activeCatalogBrand.to}
+                      onClick={() => setActiveCatalogBrand(null)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-600 transition hover:text-brand"
+                    >
+                      Vai alla pagina Porte Interne <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                )}
               </div>
-
-              {activeCatalogBrand.to && (
-                <div className="mt-5 border-t border-neutral-200 pt-4 text-right">
-                  <Link
-                    to={activeCatalogBrand.to}
-                    onClick={() => setActiveCatalogBrand(null)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-600 transition hover:text-brand"
-                  >
-                    Vai alla pagina Porte Interne <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
+            </div>,
+            document.body
+          )}
       </section>
 
       {/* SERVICES SECTION */}
