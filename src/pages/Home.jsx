@@ -81,6 +81,42 @@ const COLLECTIONS = [
   },
 ];
 
+const BERTOLOTTO_CATALOGS = [
+  {
+    label: 'Bertolotto — Laccate a Mano',
+    subtitle: 'Catalogo interattivo ufficiale Bertolotto',
+    url: 'https://www.bertolotto.com/449/cataloghi/Bertolotto-laccate-a-mano/index.html',
+  },
+  {
+    label: 'Bertolotto — Essenza Legno',
+    subtitle: 'Catalogo interattivo ufficiale Bertolotto',
+    url: 'https://www.bertolotto.com/449/cataloghi/essenzalegnoweb/index.html',
+  },
+  {
+    label: 'Bertolotto — Effetto Legno',
+    subtitle: 'Catalogo interattivo ufficiale Bertolotto',
+    url: 'https://www.bertolotto.com/449/cataloghi/Bertolotto%202020%20EFFETTO%20LEGNO/index.html',
+  },
+  {
+    label: 'Bertolotto — Sistemi Filomuro',
+    subtitle: 'Catalogo interattivo ufficiale Bertolotto',
+    url: 'https://www.bertolotto.com/449/cataloghi/SISTEMI%20FILOMURO%202020/index.html',
+  },
+];
+
+const PARMA_PORTE_CATALOGS = [
+  {
+    label: 'Parma Porte — Collezioni Porte Interne 2026',
+    subtitle: 'Catalogo ufficiale PDF Parma Porte',
+    url: 'https://parmaporte.it/images/cataloghi/parmaporte-interni-cat-collezioni-2026.pdf',
+  },
+  {
+    label: 'Parma Porte — Catalogo SABA Glass',
+    subtitle: 'Porte in vetro · Catalogo ufficiale PDF',
+    url: 'https://parmaporte.it/images/cataloghi/SABA%20catalogo%20glass%20bassa%20risoluzione.pdf',
+  },
+];
+
 const PARTNERS = [
   {
     category: 'Serramenti PVC',
@@ -119,11 +155,13 @@ const PARTNERS = [
     to: '/complementari/zanzariere',
   },
   {
-    category: 'Porte Interne',
+    category: 'Porte Interne · Cataloghi',
     brand: 'Parma Porte & Bertolotto',
     logo: '/logo_bertolottoPorte.webp',
+    logos: ['/logo_parmaporte.png', '/logo_bertolottoPorte.webp'],
     image: '/porte-interne-preview.webp',
     to: '/porte/porte-interne',
+    catalogs: [...PARMA_PORTE_CATALOGS, ...BERTOLOTTO_CATALOGS],
   },
   {
     category: 'Sicurezza & Ingressi',
@@ -158,46 +196,14 @@ const LOGO_STRIP_BRANDS = [
     brand: 'Bertolotto',
     logo: '/logo_bertolottoPorte.webp',
     to: '/porte/porte-interne',
-    catalogs: [
-      {
-        label: 'Laccate a Mano',
-        subtitle: 'Catalogo interattivo ufficiale Bertolotto',
-        url: 'https://www.bertolotto.com/449/cataloghi/Bertolotto-laccate-a-mano/index.html',
-      },
-      {
-        label: 'Essenza Legno',
-        subtitle: 'Catalogo interattivo ufficiale Bertolotto',
-        url: 'https://www.bertolotto.com/449/cataloghi/essenzalegnoweb/index.html',
-      },
-      {
-        label: 'Effetto Legno',
-        subtitle: 'Catalogo interattivo ufficiale Bertolotto',
-        url: 'https://www.bertolotto.com/449/cataloghi/Bertolotto%202020%20EFFETTO%20LEGNO/index.html',
-      },
-      {
-        label: 'Sistemi Filomuro',
-        subtitle: 'Catalogo interattivo ufficiale Bertolotto',
-        url: 'https://www.bertolotto.com/449/cataloghi/SISTEMI%20FILOMURO%202020/index.html',
-      },
-    ],
+    catalogs: BERTOLOTTO_CATALOGS,
   },
   {
     brand: 'Parma Porte',
     logo: '/logo_parmaporte.png',
     to: '/porte/porte-interne',
     logoClass: 'h-4 max-w-[125px] sm:h-5',
-    catalogs: [
-      {
-        label: 'Collezioni Porte Interne 2026',
-        subtitle: 'Catalogo ufficiale PDF Parma Porte',
-        url: 'https://parmaporte.it/images/cataloghi/parmaporte-interni-cat-collezioni-2026.pdf',
-      },
-      {
-        label: 'Catalogo SABA Glass',
-        subtitle: 'Porte in vetro · Catalogo ufficiale PDF',
-        url: 'https://parmaporte.it/images/cataloghi/SABA%20catalogo%20glass%20bassa%20risoluzione.pdf',
-      },
-    ],
+    catalogs: PARMA_PORTE_CATALOGS,
   },
   { brand: 'Somfy', logo: '/logo_somfy_2.svg', to: '/complementari/tapparelle' },
   { brand: 'Saint-Gobain', logo: '/logo_saint_gobain.svg', to: '/infissi/alluminio', logoClass: 'h-9 max-w-[125px] sm:h-10' },
@@ -945,52 +951,70 @@ export default function Home() {
               <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
                 {PARTNERS.map((partner, idx) => {
                   const isActive = idx === activePartner;
+                  const rowInner = (
+                    <>
+                      <div className="flex items-baseline gap-4">
+                        <span
+                          className={`font-heading text-xs italic transition-colors duration-300 ${
+                            isActive ? 'text-brand' : 'text-neutral-400'
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                        <span
+                          className={`font-heading text-2xl tracking-wide transition-all duration-300 sm:text-3xl ${
+                            isActive
+                              ? 'translate-x-2 text-neutral-900'
+                              : 'text-neutral-500 group-hover:translate-x-2 group-hover:text-neutral-900'
+                          }`}
+                        >
+                          {partner.brand}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-3 pl-8 sm:pl-0">
+                        <span
+                          className={`text-xs uppercase tracking-[0.18em] transition-colors duration-300 ${
+                            isActive
+                              ? 'text-brand'
+                              : 'text-neutral-500 group-hover:text-brand'
+                          }`}
+                        >
+                          {partner.category}
+                        </span>
+                        <ArrowUpRight
+                          className={`h-4 w-4 transition-all duration-300 ${
+                            isActive
+                              ? 'translate-x-0.5 -translate-y-0.5 text-brand opacity-100'
+                              : 'text-neutral-400 opacity-60 group-hover:text-brand group-hover:opacity-100'
+                          }`}
+                        />
+                      </div>
+                    </>
+                  );
+
                   return (
                     <li key={partner.brand}>
-                      <Link
-                        to={partner.to}
-                        onMouseEnter={() => setActivePartner(idx)}
-                        onFocus={() => setActivePartner(idx)}
-                        className="group flex flex-col justify-between gap-2 py-6 transition-all duration-300 sm:flex-row sm:items-baseline sm:py-7"
-                      >
-                        <div className="flex items-baseline gap-4">
-                          <span
-                            className={`font-heading text-xs italic transition-colors duration-300 ${
-                              isActive ? 'text-brand' : 'text-neutral-400'
-                            }`}
-                          >
-                            0{idx + 1}
-                          </span>
-                          <span
-                            className={`font-heading text-2xl tracking-wide transition-all duration-300 sm:text-3xl ${
-                              isActive
-                                ? 'translate-x-2 text-neutral-900'
-                                : 'text-neutral-500 group-hover:translate-x-2 group-hover:text-neutral-900'
-                            }`}
-                          >
-                            {partner.brand}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-3 pl-8 sm:pl-0">
-                          <span
-                            className={`text-xs uppercase tracking-[0.18em] transition-colors duration-300 ${
-                              isActive
-                                ? 'text-brand'
-                                : 'text-neutral-500 group-hover:text-brand'
-                            }`}
-                          >
-                            {partner.category}
-                          </span>
-                          <ArrowUpRight
-                            className={`h-4 w-4 transition-all duration-300 ${
-                              isActive
-                                ? 'translate-x-0.5 -translate-y-0.5 text-brand opacity-100'
-                                : 'text-neutral-400 opacity-60 group-hover:text-brand group-hover:opacity-100'
-                            }`}
-                          />
-                        </div>
-                      </Link>
+                      {partner.catalogs ? (
+                        <button
+                          type="button"
+                          onClick={() => setActiveCatalogBrand(partner)}
+                          onMouseEnter={() => setActivePartner(idx)}
+                          onFocus={() => setActivePartner(idx)}
+                          className="group flex w-full cursor-pointer flex-col justify-between gap-2 py-6 text-left transition-all duration-300 sm:flex-row sm:items-baseline sm:py-7"
+                        >
+                          {rowInner}
+                        </button>
+                      ) : (
+                        <Link
+                          to={partner.to}
+                          onMouseEnter={() => setActivePartner(idx)}
+                          onFocus={() => setActivePartner(idx)}
+                          className="group flex flex-col justify-between gap-2 py-6 transition-all duration-300 sm:flex-row sm:items-baseline sm:py-7"
+                        >
+                          {rowInner}
+                        </Link>
+                      )}
                     </li>
                   );
                 })}
@@ -1068,11 +1092,16 @@ export default function Home() {
               </button>
 
               <div className="mb-6 flex flex-col items-start gap-3 border-b border-neutral-200 pb-5">
-                <img
-                  src={activeCatalogBrand.logo}
-                  alt={activeCatalogBrand.brand}
-                  className="h-9 w-auto max-w-[180px] object-contain"
-                />
+                <div className="flex flex-wrap items-center gap-4">
+                  {(activeCatalogBrand.logos || [activeCatalogBrand.logo]).map((logoSrc) => (
+                    <img
+                      key={logoSrc}
+                      src={logoSrc}
+                      alt={activeCatalogBrand.brand}
+                      className="h-8 w-auto max-w-[160px] object-contain"
+                    />
+                  ))}
+                </div>
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
                     Cataloghi Ufficiali
@@ -1083,7 +1112,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="space-y-3">
+              <div className="max-h-[60vh] space-y-3 overflow-y-auto pr-1">
                 {activeCatalogBrand.catalogs.map((cat) => (
                   <a
                     key={cat.url}
@@ -1104,6 +1133,18 @@ export default function Home() {
                   </a>
                 ))}
               </div>
+
+              {activeCatalogBrand.to && (
+                <div className="mt-5 border-t border-neutral-200 pt-4 text-right">
+                  <Link
+                    to={activeCatalogBrand.to}
+                    onClick={() => setActiveCatalogBrand(null)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-600 transition hover:text-brand"
+                  >
+                    Vai alla pagina Porte Interne <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         )}
