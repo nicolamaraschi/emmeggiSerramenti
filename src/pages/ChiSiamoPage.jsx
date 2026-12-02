@@ -53,6 +53,16 @@ const SHOWROOM_SLIDES = [
     title: 'Reparto Cesoia & Pressopiegatura',
     caption: 'Lavorazioni su misura per scossaline, lamiere e finiture dedicate al cantiere',
   },
+  {
+    src: '/azienda/azienda-produzione-06.webp',
+    title: 'Laboratorio & Magazzino Interno',
+    caption: 'Panoramica del laboratorio interno con rastrelliere profili e attrezzature per la lavorazione',
+  },
+  {
+    src: '/azienda/azienda-produzione-07.webp',
+    title: 'Controllo Numerico CNC',
+    caption: 'Pannello digitale a controllo numerico per tagli e lavorazioni millimetriche dei profili',
+  },
 ];
 
 const STORY_POINTS = [
@@ -272,7 +282,7 @@ export default function ChiSiamoPage() {
                   </p>
 
                   {/* Clickable Thumbnail Strip */}
-                  <div className="mt-4 grid grid-cols-4 gap-2">
+                  <div className="mt-4 grid grid-cols-5 gap-2">
                     {SHOWROOM_SLIDES.map((slide, idx) => {
                       const active = idx === activeSlide;
                       return (
