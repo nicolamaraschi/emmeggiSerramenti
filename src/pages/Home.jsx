@@ -192,6 +192,8 @@ const REAL_PROJECTS = [
     title: 'Serramenti in Alluminio',
     category: 'Infissi in Alluminio',
     images: [
+      '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-07.webp',
+      '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-08.webp',
       '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-01.webp',
       '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-02.webp',
       '/lavori/categorie/serramenti-alluminio/serramenti-alluminio-03.webp',
@@ -215,6 +217,7 @@ const REAL_PROJECTS = [
     title: 'Portoni Condominio',
     category: 'Portoni',
     images: [
+      '/lavori/categorie/portoni-condominiali/portoni-condominiali-08.webp',
       '/lavori/categorie/portoni-condominiali/portoni-condominiali-01.webp',
       '/lavori/categorie/portoni-condominiali/portoni-condominiali-02.webp',
       '/lavori/categorie/portoni-condominiali/portoni-condominiali-03.webp',
