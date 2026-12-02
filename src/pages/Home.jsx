@@ -154,8 +154,51 @@ const LOGO_STRIP_BRANDS = [
   { brand: 'Brianza Tende', logo: '/cropped-brianzatende-logo-1.webp', to: '/complementari/tende-da-sole' },
   { brand: 'Bettio', logo: '/bettioezanzar.png', to: '/complementari/zanzariere' },
   { brand: 'Zanzar', logo: '/logo_zanzar.png', to: '/complementari/zanzariere', logoClass: 'h-7 max-w-[100px] sm:h-8' },
-  { brand: 'Bertolotto', logo: '/logo_bertolottoPorte.webp', to: '/porte/porte-interne' },
-  { brand: 'Parma Porte', logo: '/logo_parmaporte.png', to: '/porte/porte-interne', logoClass: 'h-4 max-w-[125px] sm:h-5' },
+  {
+    brand: 'Bertolotto',
+    logo: '/logo_bertolottoPorte.webp',
+    to: '/porte/porte-interne',
+    catalogs: [
+      {
+        label: 'Laccate a Mano',
+        subtitle: 'Catalogo interattivo ufficiale Bertolotto',
+        url: 'https://www.bertolotto.com/449/cataloghi/Bertolotto-laccate-a-mano/index.html',
+      },
+      {
+        label: 'Essenza Legno',
+        subtitle: 'Catalogo interattivo ufficiale Bertolotto',
+        url: 'https://www.bertolotto.com/449/cataloghi/essenzalegnoweb/index.html',
+      },
+      {
+        label: 'Effetto Legno',
+        subtitle: 'Catalogo interattivo ufficiale Bertolotto',
+        url: 'https://www.bertolotto.com/449/cataloghi/Bertolotto%202020%20EFFETTO%20LEGNO/index.html',
+      },
+      {
+        label: 'Sistemi Filomuro',
+        subtitle: 'Catalogo interattivo ufficiale Bertolotto',
+        url: 'https://www.bertolotto.com/449/cataloghi/SISTEMI%20FILOMURO%202020/index.html',
+      },
+    ],
+  },
+  {
+    brand: 'Parma Porte',
+    logo: '/logo_parmaporte.png',
+    to: '/porte/porte-interne',
+    logoClass: 'h-4 max-w-[125px] sm:h-5',
+    catalogs: [
+      {
+        label: 'Collezioni Porte Interne 2026',
+        subtitle: 'Catalogo ufficiale PDF Parma Porte',
+        url: 'https://parmaporte.it/images/cataloghi/parmaporte-interni-cat-collezioni-2026.pdf',
+      },
+      {
+        label: 'Catalogo SABA Glass',
+        subtitle: 'Porte in vetro · Catalogo ufficiale PDF',
+        url: 'https://parmaporte.it/images/cataloghi/SABA%20catalogo%20glass%20bassa%20risoluzione.pdf',
+      },
+    ],
+  },
   { brand: 'Somfy', logo: '/logo_somfy_2.svg', to: '/complementari/tapparelle' },
   { brand: 'Saint-Gobain', logo: '/logo_saint_gobain.svg', to: '/infissi/alluminio', logoClass: 'h-9 max-w-[125px] sm:h-10' },
 ];
@@ -464,6 +507,7 @@ export default function Home() {
   const [activePartner, setActivePartner] = useState(0);
   const [projectFilter, setProjectFilter] = useState('Tutti');
   const [lightboxProject, setLightboxProject] = useState(null);
+  const [activeCatalogBrand, setActiveCatalogBrand] = useState(null);
   const [reviewsData, setReviewsData] = useState({
     rating: 4.9,
     totalReviews: 46,
@@ -959,26 +1003,110 @@ export default function Home() {
         <div className="mt-20 border-y border-neutral-200 bg-white py-10">
           <div className="container">
             <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 lg:flex-nowrap lg:justify-between lg:gap-x-5 xl:gap-x-7">
-              {LOGO_STRIP_BRANDS.map((item) => (
-                <Link
-                  key={item.brand}
-                  to={item.to}
-                  title={item.brand}
-                  className="group flex shrink-0 items-center justify-center transition duration-300"
-                >
-                  <img
-                    src={item.logo}
-                    alt={item.brand}
-                    className={`w-auto object-contain opacity-80 grayscale-[20%] transition duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0 ${
-                      item.logoClass ||
-                      'h-8 max-w-[110px] sm:h-9 lg:h-8 lg:max-w-[96px] xl:h-9 xl:max-w-[112px]'
-                    }`}
-                  />
-                </Link>
-              ))}
+              {LOGO_STRIP_BRANDS.map((item) =>
+                item.catalogs ? (
+                  <button
+                    key={item.brand}
+                    type="button"
+                    onClick={() => setActiveCatalogBrand(item)}
+                    title={`Sfoglia i cataloghi ${item.brand}`}
+                    className="group flex shrink-0 cursor-pointer flex-col items-center justify-center gap-1 transition duration-300"
+                  >
+                    <img
+                      src={item.logo}
+                      alt={item.brand}
+                      className={`w-auto object-contain opacity-80 grayscale-[20%] transition duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0 ${
+                        item.logoClass ||
+                        'h-8 max-w-[110px] sm:h-9 lg:h-8 lg:max-w-[96px] xl:h-9 xl:max-w-[112px]'
+                      }`}
+                    />
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand opacity-80 transition group-hover:opacity-100">
+                      Cataloghi
+                    </span>
+                  </button>
+                ) : (
+                  <Link
+                    key={item.brand}
+                    to={item.to}
+                    title={item.brand}
+                    className="group flex shrink-0 items-center justify-center transition duration-300"
+                  >
+                    <img
+                      src={item.logo}
+                      alt={item.brand}
+                      className={`w-auto object-contain opacity-80 grayscale-[20%] transition duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0 ${
+                        item.logoClass ||
+                        'h-8 max-w-[110px] sm:h-9 lg:h-8 lg:max-w-[96px] xl:h-9 xl:max-w-[112px]'
+                      }`}
+                    />
+                  </Link>
+                )
+              )}
             </div>
           </div>
         </div>
+
+        {/* Official Brand Catalogs Modal */}
+        {activeCatalogBrand && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setActiveCatalogBrand(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl sm:p-8"
+            >
+              <button
+                type="button"
+                onClick={() => setActiveCatalogBrand(null)}
+                aria-label="Chiudi cataloghi"
+                className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition hover:border-brand hover:text-brand"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              <div className="mb-6 flex flex-col items-start gap-3 border-b border-neutral-200 pb-5">
+                <img
+                  src={activeCatalogBrand.logo}
+                  alt={activeCatalogBrand.brand}
+                  className="h-9 w-auto max-w-[180px] object-contain"
+                />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
+                    Cataloghi Ufficiali
+                  </p>
+                  <h3 className="mt-1 font-heading text-2xl text-neutral-900">
+                    Sfoglia le collezioni {activeCatalogBrand.brand}
+                  </h3>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {activeCatalogBrand.catalogs.map((cat) => (
+                  <a
+                    key={cat.url}
+                    href={cat.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-[#faf9f7] px-4 py-3.5 transition hover:border-brand hover:bg-white hover:shadow-sm"
+                  >
+                    <div>
+                      <p className="font-semibold text-neutral-900 transition group-hover:text-brand">
+                        {cat.label}
+                      </p>
+                      <p className="mt-0.5 text-xs text-neutral-500">{cat.subtitle}</p>
+                    </div>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-700 transition group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* SERVICES SECTION */}
