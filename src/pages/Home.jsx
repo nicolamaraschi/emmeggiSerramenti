@@ -237,6 +237,47 @@ const BETTIO_CATALOGS = [
   },
 ];
 
+const PLASTICINO_CATALOGS = [
+  {
+    label: 'Plasticino — Tapparella Alluminio Alta Densità',
+    subtitle: 'Avvolgibili · Scheda tecnica PDF',
+    url: '/cataloghi/plasticino/plasticino-alluminio.pdf',
+  },
+  {
+    label: 'Plasticino — Tapparelle in Acciaio',
+    subtitle: 'Avvolgibili di sicurezza · Scheda tecnica PDF',
+    url: '/cataloghi/plasticino/plasticino-acciaio.pdf',
+  },
+  {
+    label: 'Plasticino — Tapparella PVC Antigrandine',
+    subtitle: 'Avvolgibili in PVC · Scheda tecnica PDF',
+    url: '/cataloghi/plasticino/plasticino-pvc.pdf',
+  },
+];
+
+const ZANZAR_CATALOGS = [
+  {
+    label: 'Zanzar — Jolly',
+    subtitle: 'Zanzariera laterale · Scheda prodotto PDF',
+    url: '/cataloghi/zanzar/zanzar-jolly.pdf',
+  },
+  {
+    label: 'Zanzar — Fast 50',
+    subtitle: 'Zanzariera a molla · Scheda prodotto PDF',
+    url: '/cataloghi/zanzar/zanzar-fast50.pdf',
+  },
+  {
+    label: 'Zanzar — Kiss 50 Catena',
+    subtitle: 'Zanzariera a catena · Scheda prodotto PDF',
+    url: '/cataloghi/zanzar/zanzar-kiss50-catena.pdf',
+  },
+  {
+    label: 'Zanzar — K-Zip 105',
+    subtitle: 'Sistema zip antivento · Scheda prodotto PDF',
+    url: '/cataloghi/zanzar/zanzar-k-zip105.pdf',
+  },
+];
+
 const PARTNERS = [
   {
     category: 'Serramenti PVC',
@@ -260,9 +301,12 @@ const PARTNERS = [
   {
     category: 'Avvolgibili & Guide',
     brand: 'Tapparelle',
+    logo: '/Plasticino.png',
     hideLogo: true,
     image: '/tapparelle-preview.webp',
     to: '/complementari/tapparelle',
+    pageLabel: 'Tapparelle',
+    catalogs: PLASTICINO_CATALOGS,
   },
   {
     category: 'Tende da Sole',
@@ -275,10 +319,11 @@ const PARTNERS = [
     category: 'Zanzariere',
     brand: 'Bettio & Zanzar',
     logo: '/bettioezanzar.png',
+    logos: ['/bettioezanzar.png', '/logo_zanzar.png'],
     image: '/zanzariere-preview.webp',
     to: '/complementari/zanzariere',
     pageLabel: 'Zanzariere',
-    catalogs: BETTIO_CATALOGS,
+    catalogs: [...BETTIO_CATALOGS, ...ZANZAR_CATALOGS],
   },
   {
     category: 'Porte Interne',
@@ -337,7 +382,14 @@ const LOGO_STRIP_BRANDS = [
     pageLabel: 'Zanzariere',
     catalogs: BETTIO_CATALOGS,
   },
-  { brand: 'Zanzar', logo: '/logo_zanzar.png', to: '/complementari/zanzariere', logoClass: 'h-7 max-w-[100px] sm:h-8' },
+  {
+    brand: 'Zanzar',
+    logo: '/logo_zanzar.png',
+    to: '/complementari/zanzariere',
+    pageLabel: 'Zanzariere',
+    logoClass: 'h-7 max-w-[100px] sm:h-8',
+    catalogs: ZANZAR_CATALOGS,
+  },
   {
     brand: 'Bertolotto',
     logo: '/logo_bertolottoPorte.webp',
