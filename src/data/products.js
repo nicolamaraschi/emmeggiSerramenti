@@ -964,7 +964,7 @@ export const productsData = {
       'Tapparelle in Acciaio': {
         brand: 'Plasticino',
         name: 'Avvolgibili in Acciaio Coibentato',
-        image: '/profili/plasticino-avvolgibili.jpg',
+        image: '/profili/plasticino-stecca-acciaio.webp',
         description:
           'Teli avvolgibili in acciaio coibentato ad alta densità (profili Plasticino serie A01, A10, A18, A40) per chi cerca la massima resistenza meccanica, protezione antieffrazione e durata nel tempo.',
         note: 'Certificati CE EN 13659 con 3 anni di garanzia e compatibilità con guide in acciaio o alluminio estruso.',
@@ -977,7 +977,7 @@ export const productsData = {
       'Tapparelle in Alluminio': {
         brand: 'Plasticino',
         name: 'Avvolgibili in Alluminio',
-        image: '/profili/plasticino-avvolgibili.jpg',
+        image: '/profili/plasticino-stecca-alluminio.webp',
         description:
           'Soluzione leggera, indeformabile e resistente agli agenti atmosferici (stecche Plasticino serie TA01, TA10, TA15, TA25). L’alluminio coibentato offre ottimo isolamento termico e acustico con zero manutenzione.',
         note: 'Disponibili in numerose finiture anodizzate, tinta unita RAL ed effetto legno.',
@@ -990,7 +990,7 @@ export const productsData = {
       'Tapparelle in PVC': {
         brand: 'Plasticino',
         name: 'Avvolgibili in PVC',
-        image: '/profili/plasticino-avvolgibili.jpg',
+        image: '/profili/plasticino-stecca-pvc.webp',
         description:
           'Leggeri, isolanti ed economici, i teli avvolgibili in PVC Plasticino resistono agli agenti atmosferici senza richiedere verniciatura o manutenzione.',
         note: 'Ottimo isolamento termico e ampia gamma colori; ideali per sostituzioni su guide esistenti.',
