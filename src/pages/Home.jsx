@@ -219,6 +219,24 @@ const ALUK_CATALOGS = [
   },
 ];
 
+const BETTIO_CATALOGS = [
+  {
+    label: 'Bettio — Neoscenica',
+    subtitle: 'Zanzariera senza barriere · Brochure ufficiale PDF',
+    url: 'https://www.bettio.it/media/422211/bettio_brochure-neoscenica.pdf',
+  },
+  {
+    label: 'Bettio — Picoscenica',
+    subtitle: 'Ingombro ultra-ridotto 25 mm · Brochure ufficiale PDF',
+    url: 'https://www.bettio.it/media/422233/brochure-picoscenica-2018-lr.pdf',
+  },
+  {
+    label: 'Bettio — Estetika',
+    subtitle: 'Zanzariera a incasso · Brochure ufficiale PDF 2026',
+    url: 'https://www.bettio.it/media/422570/bettio_brochure-estetika-2026.pdf',
+  },
+];
+
 const PARTNERS = [
   {
     category: 'Serramenti PVC',
@@ -259,6 +277,8 @@ const PARTNERS = [
     logo: '/bettioezanzar.png',
     image: '/zanzariere-preview.webp',
     to: '/complementari/zanzariere',
+    pageLabel: 'Zanzariere',
+    catalogs: BETTIO_CATALOGS,
   },
   {
     category: 'Porte Interne',
@@ -310,7 +330,13 @@ const LOGO_STRIP_BRANDS = [
     catalogs: ALUK_CATALOGS,
   },
   { brand: 'Brianza Tende', logo: '/cropped-brianzatende-logo-1.webp', to: '/complementari/tende-da-sole' },
-  { brand: 'Bettio', logo: '/bettioezanzar.png', to: '/complementari/zanzariere' },
+  {
+    brand: 'Bettio',
+    logo: '/bettioezanzar.png',
+    to: '/complementari/zanzariere',
+    pageLabel: 'Zanzariere',
+    catalogs: BETTIO_CATALOGS,
+  },
   { brand: 'Zanzar', logo: '/logo_zanzar.png', to: '/complementari/zanzariere', logoClass: 'h-7 max-w-[100px] sm:h-8' },
   {
     brand: 'Bertolotto',
