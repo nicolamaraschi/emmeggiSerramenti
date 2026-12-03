@@ -118,6 +118,44 @@ const PARMA_PORTE_CATALOGS = [
   },
 ];
 
+const FOSSATI_CATALOGS = [
+  {
+    label: 'Fossati — Linea 76',
+    subtitle: 'Serramenti in PVC · Catalogo ufficiale PDF 2026',
+    url: 'https://www.fossatiserramenti.it/wp-content/uploads/2026/04/Catalogo-Linea-76_2026.pdf',
+  },
+  {
+    label: 'Fossati — Solaris',
+    subtitle: 'Serramenti in PVC · Catalogo ufficiale PDF 2026',
+    url: 'https://www.fossatiserramenti.it/wp-content/uploads/2026/04/Catalogo-Solaris_2026.pdf',
+  },
+  {
+    label: 'Fossati — Icon',
+    subtitle: 'Serramenti in PVC · Catalogo ufficiale PDF 2026',
+    url: 'https://www.fossatiserramenti.it/wp-content/uploads/2026/04/Catalogo-Icon_2026.pdf',
+  },
+  {
+    label: 'Fossati — Scorrevoli PVC',
+    subtitle: 'Sistemi scorrevoli · Catalogo ufficiale PDF 2026',
+    url: 'https://www.fossatiserramenti.it/wp-content/uploads/2026/05/Catalogo-Scorrevoli_2026.pdf',
+  },
+  {
+    label: 'Fossati — Portoncini PVC',
+    subtitle: 'Portoncini d’ingresso · Catalogo ufficiale PDF 2026',
+    url: 'https://www.fossatiserramenti.it/wp-content/uploads/2026/04/Catalogo-Portoncini_2026.pdf',
+  },
+  {
+    label: 'Fossati — Legno-Alluminio (Thermic X)',
+    subtitle: 'Nova Thermic X · Catalogo ufficiale PDF 2026',
+    url: 'https://www.fossatiserramenti.it/wp-content/uploads/2026/06/Catalogo-Nova-ThermicX_2026_.pdf',
+  },
+  {
+    label: 'Fossati — Persiane (Giotto · Raffaello · Leonardo)',
+    subtitle: 'Oscuranti · Catalogo ufficiale PDF 2026',
+    url: 'https://www.fossatiserramenti.it/wp-content/uploads/2026/04/Catalogo-Oscuranti_2026.pdf',
+  },
+];
+
 const PARTNERS = [
   {
     category: 'Serramenti PVC',
@@ -126,6 +164,8 @@ const PARTNERS = [
     logoClass: 'h-12 max-w-[130px] sm:h-14 lg:h-12 lg:max-w-[115px] xl:h-14 xl:max-w-[135px]',
     image: '/pvc-preview.webp',
     to: '/infissi/serramenti-in-pvc',
+    pageLabel: 'Serramenti in PVC',
+    catalogs: FOSSATI_CATALOGS,
   },
   {
     category: 'Serramenti Alluminio',
@@ -162,6 +202,7 @@ const PARTNERS = [
     logos: ['/logo_parmaporte.png', '/logo_bertolottoPorte.webp'],
     image: '/porte-interne-preview.webp',
     to: '/porte/porte-interne',
+    pageLabel: 'Porte Interne',
     catalogs: [...PARMA_PORTE_CATALOGS, ...BERTOLOTTO_CATALOGS],
   },
   {
@@ -188,7 +229,14 @@ const PARTNERS = [
 ];
 
 const LOGO_STRIP_BRANDS = [
-  { brand: 'Fossati', logo: '/Logo-Fossati-2024-NEW_Blacktricolore.png', to: '/infissi/serramenti-in-pvc', logoClass: 'h-12 max-w-[130px] sm:h-14 lg:h-12 lg:max-w-[115px] xl:h-14 xl:max-w-[135px]' },
+  {
+    brand: 'Fossati',
+    logo: '/Logo-Fossati-2024-NEW_Blacktricolore.png',
+    to: '/infissi/serramenti-in-pvc',
+    pageLabel: 'Serramenti in PVC',
+    logoClass: 'h-12 max-w-[130px] sm:h-14 lg:h-12 lg:max-w-[115px] xl:h-14 xl:max-w-[135px]',
+    catalogs: FOSSATI_CATALOGS,
+  },
   { brand: 'AluK', logo: '/logo_aluk.png', to: '/infissi/alluminio' },
   { brand: 'Brianza Tende', logo: '/cropped-brianzatende-logo-1.webp', to: '/complementari/tende-da-sole' },
   { brand: 'Bettio', logo: '/bettioezanzar.png', to: '/complementari/zanzariere' },
@@ -217,6 +265,8 @@ const REAL_PROJECTS = [
     images: [
       '/lavori/infissi-portafinestra-bianca.webp',
       '/lavori/infissi-finestra-soggiorno.webp',
+      '/lavori/pvc-realizzazione-01.webp',
+      '/lavori/pvc-realizzazione-02.webp',
     ],
   },
   {
@@ -312,6 +362,10 @@ const REAL_PROJECTS = [
       '/lavori/categorie/persiane-alluminio/persiane-alluminio-02.webp',
       '/lavori/categorie/persiane-alluminio/persiane-alluminio-03.webp',
       '/lavori/categorie/persiane-alluminio/persiane-alluminio-04.webp',
+      '/lavori/persiane-alluminio-01.webp',
+      '/lavori/persiane-alluminio-02.webp',
+      '/lavori/persiane-alluminio-03.webp',
+      '/lavori/persiane-alluminio-04.webp',
     ],
   },
   {
@@ -1143,7 +1197,7 @@ export default function Home() {
                       onClick={() => setActiveCatalogBrand(null)}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-600 transition hover:text-brand"
                     >
-                      Vai alla pagina Porte Interne <ArrowUpRight className="h-3.5 w-3.5" />
+                      Vai alla pagina {activeCatalogBrand.pageLabel || activeCatalogBrand.brand} <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 )}

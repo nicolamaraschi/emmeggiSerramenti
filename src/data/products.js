@@ -129,22 +129,18 @@ export const productsData = {
       "Il sistema è composto da profili in alluminio per la parte esterna e profili in legno per quella interna. La serie è disponibile in una vasta gamma di colori e rifiniture.",
       "La linea Thermic X di Fossati soddisfa pienamente le varie tipologie costruttive e architettoniche nel rispetto delle più esigenti normative per il risparmio energetico e isolamento acustico a tutto beneficio del comfort e dell'estetica dell'abitazione."
     ],
-    image: '/alluminio-legno-preview.webp',
+    image: '/profili/fossati-thermicx-nuova.webp',
     sidebar: [
       {
         title: 'Fossati (Legno-Alluminio)',
         items: ['Thermic X']
-      },
-      {
-        title: 'Profili per scorrevoli',
-        items: []
       }
     ],
     profileDetails: {
       'Thermic X': {
         brand: 'Fossati Serramenti',
         name: 'Thermic X',
-        image: '/profili/fossati-thermicx.jpg',
+        image: '/profili/fossati-thermicx-nuova.webp',
         profileImage: '/profili/fossati-thermicx-profilo.jpg',
         profileImageLabel: 'Sezione Profilo Legno-Alluminio',
         description:
@@ -534,7 +530,7 @@ export const productsData = {
       'Classica': {
         brand: 'AluK Group',
         name: 'Persiana Classica',
-        image: '/profili/aluk-persiane-45p.jpg',
+        image: '/profili/aluk-persiana-classica-nuova.webp',
         description:
           'Persiana in alluminio dalle linee tradizionali adatta sia a contesti residenziali moderni che classici, con lamelle fisse o orientabili per regolare luce e ventilazione senza manutenzione.',
         note: 'Disponibile in colori RAL e finiture effetto legno ad alta durata.',
