@@ -1,0 +1,43 @@
+# Robots.txt — Emme.Gi Serramenti (Buccinasco / Milano)
+# Allow all traditional search engines and AI / LLM search & indexing agents
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+Sitemap: https://www.emmegiserramenti.com/sitemap.xml
+# LLM-friendly structured site summary:
+# https://www.emmegiserramenti.com/llms.txt
+# https://www.emmegiserramenti.com/llms-full.txt

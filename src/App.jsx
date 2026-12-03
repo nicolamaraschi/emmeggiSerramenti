@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import CategoryPage from './pages/CategoryPage';
 import PreventivoPage from './pages/PreventivoPage';
 import ChiSiamoPage from './pages/ChiSiamoPage';
+import RouteSeo from './components/RouteSeo';
 import './App.css';
 
 const ScrollToTop = () => {
@@ -28,6 +29,7 @@ const ScrollToTop = () => {
 function App() {
   return (
     <Router>
+      <RouteSeo />
       <ScrollToTop />
       <Header />
       
