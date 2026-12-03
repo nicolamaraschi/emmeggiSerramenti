@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { productsData } from '../data/products';
 
-const BASE_URL = 'https://www.emmegiserramenti.com';
+const BASE_URL = 'https://www.serramentiemmegi.it';
 
 const STATIC_ROUTE_META = {
   '/': {

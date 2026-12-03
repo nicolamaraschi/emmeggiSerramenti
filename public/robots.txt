@@ -37,7 +37,7 @@ Allow: /
 User-agent: DuckAssistBot
 Allow: /
 
-Sitemap: https://www.emmegiserramenti.com/sitemap.xml
+Sitemap: https://www.serramentiemmegi.it/sitemap.xml
 # LLM-friendly structured site summary:
-# https://www.emmegiserramenti.com/llms.txt
-# https://www.emmegiserramenti.com/llms-full.txt
+# https://www.serramentiemmegi.it/llms.txt
+# https://www.serramentiemmegi.it/llms-full.txt
