@@ -178,6 +178,21 @@ const ALUK_CATALOGS = [
     url: '/cataloghi/aluk/aluk-c77k-cs.pdf',
   },
   {
+    label: 'AluK — Scorrevoli SC156-HI',
+    subtitle: 'Scorrevoli in alluminio · Scheda prodotto PDF',
+    url: '/cataloghi/aluk/aluk-sc156-hi.pdf',
+  },
+  {
+    label: 'AluK — Scorrevoli S140 e S140R',
+    subtitle: 'Scorrevoli in alluminio · Brochure ufficiale PDF',
+    url: '/cataloghi/aluk/aluk-s140.pdf',
+  },
+  {
+    label: 'AluK — Porte Secure-K',
+    subtitle: 'Portoncini e porte · Scheda tecnica PDF',
+    url: '/cataloghi/aluk/aluk-secure-k.pdf',
+  },
+  {
     label: 'AluK — Verande 45V',
     subtitle: 'Sistema verande · Scheda tecnica PDF',
     url: '/cataloghi/aluk/aluk-45v.pdf',
@@ -191,6 +206,16 @@ const ALUK_CATALOGS = [
     label: 'AluK — Pergola Pallazzo',
     subtitle: 'Outdoor & pergole · Brochure ufficiale PDF',
     url: '/cataloghi/aluk/aluk-pergola-pallazzo.pdf',
+  },
+  {
+    label: 'AluK — Persiane 45P',
+    subtitle: 'Persiane in alluminio · Scheda prodotto PDF',
+    url: '/cataloghi/aluk/aluk-45p.pdf',
+  },
+  {
+    label: 'AluK — Maniglie NOVAE',
+    subtitle: 'Accessori e maniglie · Brochure ufficiale PDF',
+    url: '/cataloghi/aluk/aluk-maniglie-novae.pdf',
   },
 ];
 
