@@ -156,6 +156,44 @@ const FOSSATI_CATALOGS = [
   },
 ];
 
+const ALUK_CATALOGS = [
+  {
+    label: 'AluK — C67K',
+    subtitle: 'Serramenti in alluminio · Scheda prodotto PDF',
+    url: '/cataloghi/aluk/aluk-c67k.pdf',
+  },
+  {
+    label: 'AluK — Infineo C67K-M',
+    subtitle: 'Profilo minimale · Scheda prodotto PDF',
+    url: '/cataloghi/aluk/aluk-c67k-m.pdf',
+  },
+  {
+    label: 'AluK — C77K',
+    subtitle: 'Alte prestazioni termiche · Scheda prodotto PDF',
+    url: '/cataloghi/aluk/aluk-c77k.pdf',
+  },
+  {
+    label: 'AluK — C77K-CS',
+    subtitle: 'Anta a scomparsa · Scheda prodotto PDF',
+    url: '/cataloghi/aluk/aluk-c77k-cs.pdf',
+  },
+  {
+    label: 'AluK — Verande 45V',
+    subtitle: 'Sistema verande · Scheda tecnica PDF',
+    url: '/cataloghi/aluk/aluk-45v.pdf',
+  },
+  {
+    label: 'AluK — Verande BSF70',
+    subtitle: 'Chiusure a libro · Scheda prodotto PDF',
+    url: '/cataloghi/aluk/aluk-bsf70.pdf',
+  },
+  {
+    label: 'AluK — Pergola Pallazzo',
+    subtitle: 'Outdoor & pergole · Brochure ufficiale PDF',
+    url: '/cataloghi/aluk/aluk-pergola-pallazzo.pdf',
+  },
+];
+
 const PARTNERS = [
   {
     category: 'Serramenti PVC',
@@ -173,6 +211,8 @@ const PARTNERS = [
     logo: '/logo_aluk.png',
     image: '/alluminio-preview.webp',
     to: '/infissi/alluminio',
+    pageLabel: 'Serramenti in Alluminio',
+    catalogs: ALUK_CATALOGS,
   },
   {
     category: 'Avvolgibili & Guide',
@@ -237,7 +277,13 @@ const LOGO_STRIP_BRANDS = [
     logoClass: 'h-12 max-w-[130px] sm:h-14 lg:h-12 lg:max-w-[115px] xl:h-14 xl:max-w-[135px]',
     catalogs: FOSSATI_CATALOGS,
   },
-  { brand: 'AluK', logo: '/logo_aluk.png', to: '/infissi/alluminio' },
+  {
+    brand: 'AluK',
+    logo: '/logo_aluk.png',
+    to: '/infissi/alluminio',
+    pageLabel: 'Serramenti in Alluminio',
+    catalogs: ALUK_CATALOGS,
+  },
   { brand: 'Brianza Tende', logo: '/cropped-brianzatende-logo-1.webp', to: '/complementari/tende-da-sole' },
   { brand: 'Bettio', logo: '/bettioezanzar.png', to: '/complementari/zanzariere' },
   { brand: 'Zanzar', logo: '/logo_zanzar.png', to: '/complementari/zanzariere', logoClass: 'h-7 max-w-[100px] sm:h-8' },
