@@ -263,10 +263,13 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGateway
   );
   const htmlBody = buildHtmlEmail(payload);
 
+  const cleanedReplyTo = sanitizeHeader(payload.customer.email).replace(/\s+/g, '');
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanedReplyTo);
+
   const rawMessage = buildRawMimeEmail({
     from: `Emmegi Serramenti Preventivi <${senderEmail}>`,
     to: recipientEmail,
-    replyTo: sanitizeHeader(payload.customer.email),
+    replyTo: isValidEmail ? cleanedReplyTo : senderEmail,
     subject,
     htmlBody,
     attachment: payload.attachment,

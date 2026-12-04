@@ -212,6 +212,13 @@ export default function PreventivoPage() {
       return;
     }
 
+    const cleanedEmail = customer.email.replace(/\s+/g, '').trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(cleanedEmail)) {
+      setError('Inserisci un indirizzo email valido (senza spazi).');
+      return;
+    }
+
     const apiUrl = getQuoteApiUrl();
     if (!apiUrl) {
       setError(
@@ -240,7 +247,13 @@ export default function PreventivoPage() {
           category: selectedProduct?.category || '',
           color,
           items: validRows,
-          customer,
+          customer: {
+            ...customer,
+            fullName: customer.fullName.trim(),
+            email: cleanedEmail,
+            phone: customer.phone.trim(),
+            city: customer.city.trim(),
+          },
           attachment,
         }),
       });
