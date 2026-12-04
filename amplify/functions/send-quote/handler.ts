@@ -280,7 +280,7 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGateway
     }
   }
 
-  const senderEmail = process.env.SENDER_EMAIL || 'nicola.maraschi01@gmail.com';
+  const senderEmail = process.env.SENDER_EMAIL || 'preventivi@serramentiemmegi.it';
   const recipientEmail = process.env.RECIPIENT_EMAIL || 'emmegiserramenti@gmail.com';
 
   const subject = sanitizeHeader(
