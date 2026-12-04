@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -38,6 +38,14 @@ function App() {
         <Route path="/chi-siamo" element={<ChiSiamoPage />} />
         <Route path="/preventivo" element={<PreventivoPage />} />
         <Route path="/:category/:slug" element={<CategoryPage />} />
+        {/* Legacy URL redirects from old Google index */}
+        <Route path="/pvc" element={<Navigate to="/infissi/serramenti-in-pvc" replace />} />
+        <Route path="/pvc/*" element={<Navigate to="/infissi/serramenti-in-pvc" replace />} />
+        <Route path="/azienda" element={<Navigate to="/chi-siamo" replace />} />
+        <Route path="/azienda/*" element={<Navigate to="/chi-siamo" replace />} />
+        <Route path="/alluminio" element={<Navigate to="/infissi/alluminio" replace />} />
+        <Route path="/alluminio/*" element={<Navigate to="/infissi/alluminio" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <Footer />
