@@ -108,7 +108,10 @@ function buildHtmlEmail(payload: QuotePayload): string {
 <body style="margin:0;padding:24px;background:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#18181b;">
   <div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e4e4e7;">
     <div style="background:#0a0a0a;padding:24px 28px;border-bottom:3px solid #e65c00;">
-      <p style="margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e65c00;font-weight:600;">Emmegi Serramenti</p>
+      <div style="display:inline-block;background:#ffffff;padding:8px 14px;border-radius:8px;margin-bottom:14px;">
+        <img src="https://www.serramentiemmegi.it/logo-emmegi.png" alt="Emme.Gi Serramenti" style="height:28px;width:auto;display:block;" />
+      </div>
+      <p style="margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e65c00;font-weight:600;">Emme.Gi Serramenti</p>
       <h1 style="margin:6px 0 0;font-size:22px;color:#ffffff;font-weight:600;">Nuova richiesta di preventivo online</h1>
     </div>
 
@@ -292,7 +295,7 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGateway
   const isValidEmail = STRICT_ASCII_EMAIL.test(cleanedReplyTo);
 
   const rawMessage = buildRawMimeEmail({
-    from: `Emmegi Serramenti Preventivi <${senderEmail}>`,
+    from: `Emme.Gi Serramenti Preventivi <${senderEmail}>`,
     to: recipientEmail,
     replyTo: isValidEmail ? cleanedReplyTo : senderEmail,
     subject,
