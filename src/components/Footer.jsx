@@ -197,7 +197,7 @@ export default function Footer() {
 
         {/* Bottom Legal Bar */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-neutral-900/10 pt-6 text-xs text-neutral-500 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} Emmegi Serramenti. Tutti i diritti riservati.</p>
+          <p>&copy; {new Date().getFullYear()} Emme.Gi Serramenti · P.IVA 10236230156 · Tutti i diritti riservati.</p>
           <p className="tracking-wide">Partner AluK Group &amp; Fossati · Serramenti Certificati CE</p>
         </div>
       </div>
