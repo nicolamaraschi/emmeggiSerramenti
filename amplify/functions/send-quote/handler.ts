@@ -38,8 +38,8 @@ const ses = new SESClient({ region: process.env.SES_REGION || 'us-east-1' });
 
 const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024; // 5 MB
 
-function escapeHtml(value: string): string {
-  return value
+function escapeHtml(value: unknown): string {
+  return String(value ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -47,9 +47,26 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function sanitizeHeader(value: string): string {
-  return value.replace(/[\r\n]+/g, ' ').trim();
+function sanitizeHeader(value: unknown): string {
+  return String(value ?? '').replace(/[\r\n\t\x00-\x1f\x7f]+/g, ' ').trim();
 }
+
+function wrapBase64(b64: string): string {
+  const clean = b64.replace(/\s+/g, '');
+  return clean.replace(/.{1,76}/g, '$&\r\n').replace(/\r\n$/, '');
+}
+
+function sanitizeAttachmentFilename(filename: string): string {
+  const cleaned = sanitizeHeader(filename)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9._ -]/g, '_')
+    .replace(/"/g, '')
+    .trim();
+  return cleaned || 'allegato';
+}
+
+const STRICT_ASCII_EMAIL = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
 
 function jsonResponse(statusCode: number, body: Record<string, unknown>): APIGatewayProxyResultV2 {
   return {
@@ -189,21 +206,29 @@ function buildRawMimeEmail(params: {
     'Content-Type: text/html; charset="UTF-8"',
     'Content-Transfer-Encoding: base64',
     '',
-    Buffer.from(params.htmlBody, 'utf-8').toString('base64'),
+    Buffer.from(params.htmlBody, 'utf-8').toString('base64').replace(/.{1,76}/g, '$&\r\n').replace(/\r\n$/, ''),
   ];
 
   if (params.attachment?.contentBase64 && params.attachment.filename) {
-    const safeFilename = sanitizeHeader(params.attachment.filename).replace(/"/g, '');
-    const safeContentType = sanitizeHeader(params.attachment.contentType || 'application/octet-stream');
-    lines.push(
-      '',
-      `--${boundary}`,
-      `Content-Type: ${safeContentType}; name="${safeFilename}"`,
-      `Content-Disposition: attachment; filename="${safeFilename}"`,
-      'Content-Transfer-Encoding: base64',
-      '',
-      params.attachment.contentBase64
-    );
+    const safeFilename = sanitizeAttachmentFilename(params.attachment.filename);
+    const rawContentType = sanitizeHeader(params.attachment.contentType || 'application/octet-stream');
+    const safeContentType = /^[a-zA-Z0-9!#$&^_.+-]+\/[a-zA-Z0-9!#$&^_.+-]+$/.test(rawContentType)
+      ? rawContentType
+      : 'application/octet-stream';
+    const cleanBase64 = String(params.attachment.contentBase64)
+      .replace(/^data:[^;]+;base64,/i, '')
+      .replace(/\s+/g, '');
+    if (cleanBase64.length > 0) {
+      lines.push(
+        '',
+        `--${boundary}`,
+        `Content-Type: ${safeContentType}; name="${safeFilename}"`,
+        `Content-Disposition: attachment; filename="${safeFilename}"`,
+        'Content-Transfer-Encoding: base64',
+        '',
+        wrapBase64(cleanBase64)
+      );
+    }
   }
 
   lines.push('', `--${boundary}--`, '');
@@ -264,7 +289,7 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGateway
   const htmlBody = buildHtmlEmail(payload);
 
   const cleanedReplyTo = sanitizeHeader(payload.customer.email).replace(/\s+/g, '');
-  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanedReplyTo);
+  const isValidEmail = STRICT_ASCII_EMAIL.test(cleanedReplyTo);
 
   const rawMessage = buildRawMimeEmail({
     from: `Emmegi Serramenti Preventivi <${senderEmail}>`,
