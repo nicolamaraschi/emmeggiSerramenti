@@ -5,6 +5,7 @@
 ## Dati Aziendali e Contatti (NAP)
 - **Ragione / Brand**: Emme.Gi Serramenti
 - **Partita IVA**: 10236230156
+- **Partita IVA**: 10236230156
 - **Sede Produttiva & Showroom**: Via Evangelista Torricelli, 2 — 20090 Buccinasco (MI), Italia
 - **Area Servita**: Buccinasco, Milano, Corsico, Cesano Boscone, Assago, Trezzano sul Naviglio, Rozzano, Cusago, Abbiategrasso, Settimo Milanese e tutta la provincia di Milano
 - **Telefono**: +39 02 45708405
