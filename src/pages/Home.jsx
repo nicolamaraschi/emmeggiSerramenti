@@ -438,6 +438,18 @@ const REAL_PROJECTS = [
     ],
   },
   {
+    title: 'Serramenti in PVC con Inglesina',
+    category: 'Infissi in PVC',
+    images: [
+      '/lavori/categorie/pvc-inglesina/pvc-inglesina-01.webp',
+      '/lavori/categorie/pvc-inglesina/pvc-inglesina-04.webp',
+      '/lavori/categorie/pvc-inglesina/pvc-inglesina-02.webp',
+      '/lavori/categorie/pvc-inglesina/pvc-inglesina-03.webp',
+      '/lavori/categorie/pvc-inglesina/pvc-inglesina-05.webp',
+      '/lavori/categorie/pvc-inglesina/pvc-inglesina-06.webp',
+    ],
+  },
+  {
     title: 'Serramenti in Alluminio',
     category: 'Infissi in Alluminio',
     images: [
@@ -485,6 +497,10 @@ const REAL_PROJECTS = [
     title: 'Porte Interne',
     category: 'Porte Interne',
     images: [
+      '/lavori/categorie/porte-interne/porte-interne-02.webp',
+      '/lavori/categorie/porte-interne/porte-interne-03.webp',
+      '/lavori/categorie/porte-interne/porte-interne-04.webp',
+      '/lavori/categorie/porte-interne/porte-interne-01.webp',
       '/lavori/porte-interne-scorrevole.webp',
       '/lavori/porte-interne-battenti.webp',
     ],
