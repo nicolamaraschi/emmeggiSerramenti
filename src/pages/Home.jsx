@@ -447,6 +447,9 @@ const REAL_PROJECTS = [
       '/lavori/categorie/pvc-inglesina/pvc-inglesina-03.webp',
       '/lavori/categorie/pvc-inglesina/pvc-inglesina-05.webp',
       '/lavori/categorie/pvc-inglesina/pvc-inglesina-06.webp',
+      '/lavori/categorie/pvc-inglesina/pvc-inglesina-07.webp',
+      '/lavori/categorie/pvc-inglesina/pvc-inglesina-08.webp',
+      '/lavori/categorie/pvc-inglesina/pvc-inglesina-09.webp',
     ],
   },
   {
